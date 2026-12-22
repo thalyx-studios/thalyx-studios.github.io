@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THALYX-2D — a retro pixel platformer</title>
+<meta name="description" content="Retro pixel platformer for Android: 105 levels, 15 worlds, 15 bosses, 250 characters and co-op over Wi-Fi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="THALYX-2D">
+<meta property="og:description" content="Retro pixel platformer: 105 levels, 15 worlds, 15 bosses and co-op over Wi-Fi.">
+<meta property="og:image" content="https://splavskijdanil77-coder.github.io/banner.jpg">
+<meta property="og:url" content="https://splavskijdanil77-coder.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:"Thalyx Pixel";src:url(thalyx.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--night:#0d0b20;--panel:#171334;--gold:#f8d030;--text:#dcd8f4;--dim:#a8a4cc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.px{font-family:"Thalyx Pixel",ui-monospace,monospace;font-weight:400}
+a{color:#88c0ff}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0}
+.top b{font-size:22px;line-height:1;color:var(--gold)}
+.langs{display:flex;gap:6px}
+.langs button{font:400 14px/1 "Thalyx Pixel",ui-monospace,monospace;color:#fff;background:#2a2458;padding:10px 10px 9px;border:3px solid;border-color:#6c64d0 #100c28 #100c28 #6c64d0;cursor:pointer}
+.langs button[aria-pressed=true]{background:#d0581c;border-color:#f8a868 #7c2c04 #7c2c04 #f8a868}
+.langs button:focus-visible,.go:focus-visible,.shots a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.banner{display:block;width:100%;height:auto;border:4px solid;border-color:#8890f8 #40388c #40388c #8890f8;background:#241c58}
+.hero{padding:32px 0 8px;max-width:720px}
+h1{font-size:clamp(27px,5.4vw,42px);line-height:1.35;color:#fff;margin:0 0 14px;text-wrap:balance}
+.hero p{font-size:19px;margin:0 0 24px;max-width:34em}
+.go{display:inline-block;font-size:20px;line-height:1.3;color:#fff;text-decoration:none;background:#2c9a4c;padding:15px 22px 13px;border:4px solid;border-color:#98f0a0 #0e4420 #0e4420 #98f0a0}
+.go:hover{background:#38b45c}
+.go.soon{background:#37345a;border-color:#6c64d0 #1a1830 #1a1830 #6c64d0;color:#dcd8f4}
+h2{font-size:24px;line-height:1.4;color:var(--gold);margin:56px 0 18px;text-wrap:balance}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:4px solid;border-color:#8890f8 #40388c #40388c #8890f8}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:48px 0 0;padding:0;list-style:none}
+.facts li{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto 1fr;gap:4px 14px;background:var(--panel);padding:18px 18px 16px;border:3px solid;border-color:#3c3478 #0a0818 #0a0818 #3c3478}
+.facts img{width:56px;height:56px;image-rendering:pixelated;grid-row:span 2}
+.facts h3{font-size:17px;line-height:1.45;color:#fff;margin:0;text-wrap:balance}
+.facts p{margin:0;color:var(--text);font-size:16px;line-height:1.5}
+.shots{display:grid;gap:14px}
+@media(min-width:700px){.shots{grid-template-columns:1fr 1fr}}
+.shots a{display:block;line-height:0}
+.shots img{width:100%;height:auto;border:3px solid;border-color:#6c64d0 #100c28 #100c28 #6c64d0}
+footer{margin-top:64px;padding:24px 0 40px;border-top:3px solid #2a2458;color:var(--dim);font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:10px;font-size:17px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<b class="px">THALYX-2D</b>
+<div class="langs px" role="group" aria-label="Language">
+<button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button><button type="button" data-l="uk">UK</button><button type="button" data-l="es">ES</button><button type="button" data-l="pt">PT</button>
+</div>
+</div>
+<img class="banner" src="banner.jpg" width="1024" height="500" alt="THALYX-2D">
+<main>
+<div class="hero">
+<h1 class="px" data-t="h1">A big adventure in small pixels</h1>
+<p data-t="lead">The Shadow King has put out the beacons of Thalyx. Run, jump and stomp through fifteen worlds to light them again, alone or side by side with a friend.</p>
+<a class="go px" id="go" data-t="go">Coming soon to Google Play</a>
+</div>
+<section id="film" hidden>
+<h2 class="px" data-t="film">Trailer</h2>
+<video id="video" controls playsinline preload="metadata" poster="poster.jpg"></video>
+</section>
+<ul class="facts">
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAAXNSR0IArs4c6QAAAMBJREFUKJGNkr0RgzAMRj95ASgoMgQFJWOk4I41MoJHYA3uKDIGpTtWcOEinoBUcmRF+XFnnZ70dBLBeF0znPKfciCdUwUYmNa9Strm8a0ISYiBx+VWEtu4AAC8vwIA+iMi5UDuG8SPIe/vJeZkgobauJgQADjZTQIa4qLTuqNrhtNpwNJjSBpV4C+9SlUHLEiaFDDlQLwnS0/bbPP4Wsc/M+mulWp/xI9qAEo3QF1OyoGs9fAo8mbfjpeLyL915E+tj26LIw8ppQAAAABJRU5ErkJggg==" alt=""><h3 class="px" data-t="f1">105 levels in 15 worlds</h3><p data-t="p1">Every world has a rule of its own: geysers, stones that vanish, low gravity on the moon.</p></li>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAANCAYAAACZ3F9/AAAAAXNSR0IArs4c6QAAAJhJREFUKJFjYKA2EOE3+C/Cb/AflzwTTBG6picHGRieHMQux8DAwMAEUwQTgPFhAJucCL/BfyZsCnA5HdlAJmRJZAl0gC7HREgBLjG4Rnb98ygSHzIkcFuPzUZkTdg0v9jwA1Xjz4uGcEmBGS9QaGyABdkUFODxgOHFBtxOZWFgYGCQCODArQIb6GdgYGRgwB9/2MCbjxcYAWaHPaF7dhk2AAAAAElFTkSuQmCC" alt=""><h3 class="px" data-t="f2">15 bosses</h3><p data-t="p2">Each has its own arena, tricks and music, and each can be beaten without fire.</p></li>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAMCAYAAABSgIzaAAAAAXNSR0IArs4c6QAAAIRJREFUKJGlUbENwCAMc1B3Fg5h5JBK3FiJQzpyCAsX0CltiIIqtZ6IY8ciAT6CNBF8HJaw9Tpp74IN+3GaCSWnaQCxSRpYxNC91iuRNLFBp2q+5PQkWpNXXOuVNn6w2Zou6+mPbwvSiwEAJwWyUXKalqTPYSL4OBiruzqL/IXg4zINAC412VIhEP0bXwAAAABJRU5ErkJggg==" alt=""><h3 class="px" data-t="f3">Co-op over Wi-Fi</h3><p data-t="p3">Two phones, two screens, one adventure. No internet needed.</p></li>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAAXNSR0IArs4c6QAAAK9JREFUKJFjYMABRPgN/ovwG/zHJc+IS9OTgxC2jD0Dw5uPFzDUMeEykRDAMAnZNhjAZisLTDG6Aez65xl+XjREMRDGfvPxAiMLNhvQAaYLDP4zYnMeum3YnA13NyGbX2z4wWDSzwH3K4qHcWlG14SikVQbccbjiw0/GF5s+IHTIIzAgZmMDM4U/mCQCOBAsZUFWYGMPQMDAwMHRmSb9Bv8Z+hnYDhTiMVqfAkamxoAwY5ex2EW54gAAAAASUVORK5CYII=" alt=""><h3 class="px" data-t="f4">315 stars, 90 secrets</h3><p data-t="p4">Reach the end, find the hidden passage, do not lose a life.</p></li>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAANCAYAAACZ3F9/AAAAAXNSR0IArs4c6QAAAK9JREFUKJFjYIACEX6D/yL8Bv8ZcACs8iL8Bv8zdvz4n7Hjx390BTA+sjwDAwMDowi/wf+QlSdQDJruzs4gKmDIwMDAwPD6w3mGzJ0/UeTXhFswsGBzVubOnwyvP5yHs7EBrBrxaYABJnQn4ALockwMDAwMRzYcwKsJWfORDQcgGt98vMD4YnkFw5uPFxgJaURWywQTIGgdkma4U8kBZGvEiA6Y5wkBDL/hSq/o4QAAQZZQotu5ZIwAAAAASUVORK5CYII=" alt=""><h3 class="px" data-t="f5">250 characters</h3><p data-t="p5">And 250 projectiles. The coins you collect in the levels unlock them.</p></li>
+<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAANCAYAAACZ3F9/AAAAAXNSR0IArs4c6QAAAJlJREFUKJFjYCATMKILiPAb/Mem8M3HCyhq4RyYhiVLV2C1ISY6AsUARpgmXBqwGfDm4wVGJmRNS5bsIKhxydIVDCL8Bv+Z4AJQTeiaF8hMwMqGa4yJ8UChYSDhSQEDAwMDg0FLAZyNohGbJmRwoWYCCp8JhzqCgAVdABbs6AA91FE0woIam8aY6AjMKBPhN/iPK8WQow4vAACwITqgJqlMVQAAAABJRU5ErkJggg==" alt=""><h3 class="px" data-t="f6">Made for phones</h3><p data-t="p6">Joystick or arrows; every button can be moved and resized. Gamepads work too.</p></li>
+</ul>
+<h2 class="px" data-t="shots">Pictures from the game</h2>
+<div class="shots" id="shots">
+<a href="en1.jpg"><img src="en1.jpg" width="1280" height="720" loading="lazy" alt=""></a>
+<a href="en2.jpg"><img src="en2.jpg" width="1280" height="720" loading="lazy" alt=""></a>
+<a href="en3.jpg"><img src="en3.jpg" width="1280" height="720" loading="lazy" alt=""></a>
+<a href="en4.jpg"><img src="en4.jpg" width="1280" height="720" loading="lazy" alt=""></a>
+</div>
+</main>
+<footer>
+<nav><a id="policy" href="privacy.html" data-t="policy">Privacy policy</a><a href="mailto:splavskijdanil247@gmail.com" data-t="mail">Write to us</a></nav>
+<div>THALYX STUDIOS, 2026. <span data-t="mark">Google Play is a trademark of Google LLC.</span></div>
+</footer>
+</div>
+<script>
+// КОГДА ИГРА ВЫЙДЕТ В GOOGLE PLAY: замените false на true, и кнопка «Скоро» станет ссылкой на страницу игры.
+const RELEASED = false;
+
+const STORE = "https://play.google.com/store/apps/details?id=com.thalyx2d.game";
+const T = {
+en: {h1: "A big adventure in small pixels", lead: "The Shadow King has put out the beacons of Thalyx. Run, jump and stomp through fifteen worlds to light them again, alone or side by side with a friend.",
+ soon: "Coming soon to Google Play", go: "Open in Google Play", film: "Trailer", shots: "Pictures from the game", policy: "Privacy policy", mail: "Write to us", mark: "Google Play is a trademark of Google LLC.",
+ f1: "105 levels in 15 worlds", p1: "Every world has a rule of its own: geysers, stones that vanish, low gravity on the moon.", f2: "15 bosses", p2: "Each has its own arena, tricks and music, and each can be beaten without fire.",
+ f3: "Co-op over Wi-Fi", p3: "Two phones, two screens, one adventure. No internet needed.", f4: "315 stars, 90 secrets", p4: "Reach the end, find the hidden passage, do not lose a life.",
+ f5: "250 characters", p5: "And 250 projectiles. The coins you collect in the levels unlock them.", f6: "Made for phones", p6: "Joystick or arrows; every button can be moved and resized. Gamepads work too."},
+ru: {h1: "Большое приключение в маленьких пикселях", lead: "Король теней погасил маяки Таликса. Бегите, прыгайте и побеждайте врагов в пятнадцати мирах, чтобы зажечь их снова, в одиночку или рядом с другом.",
+ soon: "Скоро в Google Play", go: "Открыть в Google Play", film: "Трейлер", shots: "Кадры из игры", policy: "Политика конфиденциальности", mail: "Написать нам", mark: "Google Play является товарным знаком Google LLC.",
+ f1: "105 уровней в 15 мирах", p1: "У каждого мира своё правило: гейзеры, исчезающие камни, слабое притяжение на Луне.", f2: "15 боссов", p2: "У каждого своя арена, приёмы и музыка, и каждого можно победить без огня.",
+ f3: "Вдвоём по Wi-Fi", p3: "Два телефона, два экрана, одно приключение. Интернет не нужен.", f4: "315 звёзд, 90 тайников", p4: "Дойдите до конца, найдите тайный ход, не потеряйте ни одной жизни.",
+ f5: "250 персонажей", p5: "И 250 снарядов. Их открывают монеты, собранные в уровнях.", f6: "Сделано для телефона", p6: "Джойстик или стрелки, любую кнопку можно передвинуть и изменить. Геймпады тоже работают."},
+uk: {h1: "Велика пригода в маленьких пікселях", lead: "Король тіней погасив маяки Таліксу. Біжіть, стрибайте й перемагайте ворогів у п'ятнадцяти світах, щоб запалити їх знову, наодинці або поруч із другом.",
+ soon: "Незабаром у Google Play", go: "Відкрити в Google Play", film: "Трейлер", shots: "Кадри з гри", policy: "Політика конфіденційності", mail: "Написати нам", mark: "Google Play є товарним знаком Google LLC.",
+ f1: "105 рівнів у 15 світах", p1: "У кожного світу своє правило: гейзери, зникаюче каміння, слабке тяжіння на Місяці.", f2: "15 босів", p2: "У кожного своя арена, прийоми й музика, і кожного можна перемогти без вогню.",
+ f3: "Удвох через Wi-Fi", p3: "Два телефони, два екрани, одна пригода. Інтернет не потрібен.", f4: "315 зірок, 90 схованок", p4: "Дійдіть до кінця, знайдіть таємний хід, не втратьте жодного життя.",
+ f5: "250 персонажів", p5: "І 250 снарядів. Їх відкривають монети, зібрані в рівнях.", f6: "Зроблено для телефона", p6: "Джойстик або стрілки, будь-яку кнопку можна пересунути й змінити. Геймпади теж працюють."},
+es: {h1: "Una gran aventura en píxeles pequeños", lead: "El Rey de las Sombras ha apagado los faros de Thalyx. Corre, salta y pisa enemigos en quince mundos para encenderlos de nuevo, a solas o junto a un amigo.",
+ soon: "Muy pronto en Google Play", go: "Abrir en Google Play", film: "Tráiler", shots: "Imágenes del juego", policy: "Política de privacidad", mail: "Escríbenos", mark: "Google Play es una marca de Google LLC.",
+ f1: "105 niveles en 15 mundos", p1: "Cada mundo tiene su propia regla: géiseres, piedras que desaparecen, poca gravedad en la Luna.", f2: "15 jefes", p2: "Cada uno tiene su escenario, sus trucos y su música, y a todos se les vence sin fuego.",
+ f3: "Cooperativo por Wi-Fi", p3: "Dos teléfonos, dos pantallas, una aventura. Sin internet.", f4: "315 estrellas, 90 secretos", p4: "Llega al final, encuentra el pasadizo secreto, no pierdas ni una vida.",
+ f5: "250 personajes", p5: "Y 250 proyectiles. Se desbloquean con las monedas de los niveles.", f6: "Hecho para el teléfono", p6: "Joystick o flechas; cada botón se mueve y cambia de tamaño. También con mando."},
+pt: {h1: "Uma grande aventura em pixels pequenos", lead: "O Rei das Sombras apagou os faróis de Thalyx. Corra, pule e pise nos inimigos em quinze mundos para acendê-los de novo, sozinho ou ao lado de um amigo.",
+ soon: "Em breve no Google Play", go: "Abrir no Google Play", film: "Trailer", shots: "Imagens do jogo", policy: "Política de Privacidade", mail: "Fale conosco", mark: "Google Play é uma marca da Google LLC.",
+ f1: "105 fases em 15 mundos", p1: "Cada mundo tem a sua regra: gêiseres, pedras que somem, pouca gravidade na Lua.", f2: "15 chefes", p2: "Cada um tem a sua arena, os seus truques e a sua música, e todos podem ser vencidos sem fogo.",
+ f3: "Cooperativo por Wi-Fi", p3: "Dois celulares, duas telas, uma aventura. Sem internet.", f4: "315 estrelas, 90 segredos", p4: "Chegue ao fim, encontre a passagem secreta, não perca nenhuma vida.",
+ f5: "250 personagens", p5: "E 250 projéteis. As moedas das fases desbloqueiam todos eles.", f6: "Feito para o celular", p6: "Joystick ou setas; cada botão pode ser movido e redimensionado. Também com controle."}
+};
+const video = document.getElementById("video"), film = document.getElementById("film"), go = document.getElementById("go");
+video.addEventListener("loadedmetadata", () => { film.hidden = false; });
+function show(l) {
+  const t = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+  if (RELEASED) go.href = STORE + "&hl=" + l; else { go.textContent = t.soon; go.classList.add("soon"); }
+  document.getElementById("policy").href = "privacy.html#" + l;
+  document.querySelectorAll("#shots a").forEach((a, i) => { a.href = a.firstElementChild.src = l + (i + 1) + ".jpg"; });
+  const clip = "trailer_" + (l === "ru" ? "ru" : "en") + ".mp4";
+  if (!video.src.endsWith(clip)) video.src = clip;
+}
+document.querySelectorAll("[data-l]").forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.l); show(b.dataset.l); }));
+const asked = location.hash.slice(1), own = (navigator.language || "en").slice(0, 2);
+show(T[asked] ? asked : T[own] ? own : "en");
+</script>
+</body>
+</html>
