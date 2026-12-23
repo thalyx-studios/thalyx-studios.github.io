@@ -993,7 +993,15 @@ function eyeball(ctx, x, y, w, hw, open, hh, r, ix, iy) {
   for (const e of ["pause", "ended"]) film.addEventListener(e, () => { if (loud) air.resume(); if (waits) { waits = false; pause(false); } });
   $("[data-play]").addEventListener("click", roll);
   film.addEventListener("error", () => { $("#trailer").hidden = true; });
-  for (const a of $$("[data-lang]")) a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.lang); } catch (e) { /* the choice is simply not kept */ } });
+  for (const a of $$("[data-lang]")) a.addEventListener("click", e => {
+    try { localStorage.setItem("lang", a.dataset.lang); if (e.ctrlKey || e.metaKey || e.shiftKey) return; sessionStorage.setItem("lang", a.dataset.lang); } catch (x) { return; /* the choice is simply not kept */ }
+    e.preventDefault(); location.replace(a.href);      // (no step back to the same address in another language)
+  });
+  /* the way to a part of the page leaves nothing in the address */
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return; const to = document.getElementById(a.hash.slice(1)); if (!to) return;
+    e.preventDefault(); to.scrollIntoView(); if (!to.hasAttribute("tabindex")) { to.tabIndex = -1; to.style.outline = "none"; to.addEventListener("blur", () => { to.removeAttribute("tabindex"); to.style.outline = ""; }, { once: true }); } to.focus({ preventScroll: true });
+  });
   const float = $(".float"); new IntersectionObserver(e => float.classList.toggle("on", !e[0].isIntersecting)).observe(first);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { scene.fit(); scene.dirty = true; });
   requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
