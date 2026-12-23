@@ -593,6 +593,116 @@ function eyeball(ctx, x, y, w, hw, open, hh, r, ix, iy) {
   }
   if (hh > 7) { const g = Math.max(2, Math.round(w / 32)); ctx.fillStyle = "#fff"; ctx.fillRect(Math.round(x + ix - r * .55), Math.round(y + iy - r * .5), g, g); ctx.fillRect(Math.round(x + ix + r * .3), Math.round(y + iy + r * .35), Math.max(1, g >> 1), Math.max(1, g >> 1)); }
 }
+/* The window «Events»: the holidays of the game and their promo codes. events.json is made by tools/promo_make.gd (tools/promo/promo_gen.gd, _event);
+   store/SITE.md says how it comes to the site. A code is seen only in its days, by the time of the server and by the days of Greenwich, as the game counts them. */
+function Fest(page) {
+  const { $, lang, still, dots, shape, effect } = page, T = JSON.parse($("#fest-words").textContent), door = $(".fest"), box = $("#events"), room = $("#fest-in"), DAY = 864e5;
+  const column = ["en", "ru", "uk", "es", "pt"].indexOf(lang), put = (s, o) => s.replace("*", o);
+  let all = [], shift = 0, asked = null, shown = "", raf = 0, beat = 0, scenes = [], t = 0;
+  const now = () => Date.now() + shift, start = e => Date.parse(e.from + "T00:00:00Z"), end = e => Date.parse(e.until + "T00:00:00Z") + DAY, on = e => start(e) <= now() && now() < end(e);
+
+  /* ---------------- the words */
+  const el = (tag, cls, text) => { const q = document.createElement(tag); if (cls) q.className = cls; if (text !== undefined) q.textContent = text; return q; };
+  const days = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" }), ahead = new Intl.RelativeTimeFormat(lang, { numeric: "auto" }), unit = (n, u) => new Intl.NumberFormat(lang, { style: "unit", unit: u, unitDisplay: "long" }).format(n);
+  const span = e => { const a = new Date(start(e)), b = new Date(start({ from: e.until })); return days.formatRange ? days.formatRange(a, b) : days.format(a) + " – " + days.format(b); };
+  /* "38 days 4 hours"; in the last day a clock */
+  const left = ms => { const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, two = n => String(n).padStart(2, "0"); return d ? unit(d, "day") + (h ? " " + unit(h, "hour") : "") : two(h) + ":" + two(Math.floor(s / 60) % 60) + ":" + two(s % 60); };
+  const stem = e => e.id.replace(/\d+$/, ""), title = e => { const n = T.names[stem(e)], y = /\d\d$/.exec(e.id); return n ? put(n, y ? "20" + y[0] : "").trim() : e.name || T.h; };
+  /* the code out of the file: promo_gen.gd, hide() */
+  function seek(e) {
+    if (!e.code) return ""; let x = 2166136261; for (const c of e.id + e.from) x = Math.imul(x ^ c.charCodeAt(0), 16777619) >>> 0; x = x || 1;
+    try { return Array.from(atob(e.code), c => { x = (x ^ x << 13) >>> 0; x ^= x >>> 17; x = (x ^ x << 5) >>> 0; return String.fromCharCode(c.charCodeAt(0) ^ x & 255); }).join(""); } catch (q) { return ""; }
+  }
+
+  /* ---------------- the pictures: the ground of a world, its sky, what flies in the air */
+  const SKY = {
+    NEWYEAR: [4, "#0a1036", "#41479c", "snow", "#ffffff", "#bcd0ff"], XMAS: [4, "#0a1a2e", "#2c5a62", "snow", "#ffffff", "#ffe08a"], NICHOLAS: [4, "#120d3a", "#5a3f8c", "snow", "#ffffff", "#cfc4ff"],
+    LUNAR: [12, "#2a0818", "#a02a2c", "lamp", "#ff5a3a", "#ffd06a"], VALENTINE: [9, "#2a0f3e", "#b0487a", "heart", "#ff5a80", "#ffb4c8"], MOTHER: [1, "#241448", "#a45a90", "heart", "#ff7a9a", "#ffd0dc"],
+    WOMEN: [1, "#1a1650", "#8a5aa8", "leaf", "#ffb8d8", "#fff2a8"], EASTER: [1, "#142258", "#6a86c0", "leaf", "#ffd8ea", "#ffffff"], APRIL: [9, "#201048", "#6a4ab0", "bits", "#ffc94a", "#5ad0c8"],
+    COSMOS: [14, "#05040f", "#232258", "star", "#ffffff", "#9fd0ff"], KIDS: [9, "#14205c", "#5a78c8", "bits", "#ff6a6a", "#ffe08a"], OCEAN: [10, "#04203c", "#1a7a98", "foam", "#bff4ff", "#6ad8f0"],
+    FATHER: [12, "#1c1430", "#7a5040", "star", "#ffd06a", "#fff0c0"], CHOCO: [9, "#22100c", "#7a4428", "bits", "#a8643a", "#ffe4c0"], FRIENDS: [13, "#14265c", "#5a90c8", "star", "#ffe08a", "#ffffff"],
+    CATDAY: [6, "#140f34", "#4c3c88", "star", "#ffd06a", "#b8a4ff"], UKRAINE: [3, "#0a2a6c", "#3a78c8", "bits", "#ffd23a", "#4a90ff"], SCHOOL: [3, "#1a1440", "#8a5a50", "leaf", "#ff9a3a", "#ffd06a"],
+    GAMER: [15, "#0a0620", "#4a2a90", "bits", "#6affc0", "#ff5ab8"], PIRATE: [11, "#081a34", "#2a5a7c", "foam", "#e0f4ff", "#8ac8e8"], TEACHER: [3, "#1c1238", "#7a4c48", "leaf", "#ff8a3a", "#ffc94a"],
+    HALLOWEEN: [7, "#0c0620", "#5a2a6c", "bat", "#1a0a28", "#ff9a2a"], BLACKFRIDAY: [15, "#050308", "#2c2040", "bits", "#ffc94a", "#ffffff"]
+  }, GROUND = {1:[208,208],2:[0,192],3:[0,192],4:[0,192],5:[320,192],6:[16,192],7:[0,192],8:[0,192],9:[0,192],10:[0,192],11:[0,192],12:[32,192],13:[16,192],14:[0,192],15:[32,192]};
+  const PIC = {
+    gift: ["..yy...yy...", ".y..y.y..y..", "..yyyyyyy...", "aaaaayyaaaaa", "aaaaayyaaaaa", ".bbbbyybbbb.", ".bbbbyybbbb.", ".bbbbyybbbb.", ".bbbbyybbbb."],
+    gem: ["..ccccc..", ".cwcccdc.", "cwccccddc", ".ccccddd.", "..cccdd..", "...ccd...", "....d...."],
+    heart: ["a.a", "aaa", ".a."], leaf: ["aa.", ".aa"], star: [".a.", "aaa", ".a."], bat: ["a.....a", "aa.a.aa", ".aaaaa.", "...a..."], lamp: [".b.", "aaa", "aba", "aaa", ".b."], foam: [".a.", "a.a", ".a."], bits: ["a", "a"], snow: ["a"]
+  };
+  const stamp = (c, name, x, y, col) => PIC[name].forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] !== ".") { c.fillStyle = col[row[i]]; c.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1); } });
+  const GEM = { c: "#5ad8f0", w: "#e8fcff", d: "#2a8ac0" }, wrap = (a, b, y) => ({ a, b, y });
+  function icon(name, col, px) { const p = PIC[name], c = el("canvas", "px-canvas"); c.width = p[0].length; c.height = p.length; shape(c, c.width, c.height, Math.max(1, Math.round(px * dots()))); stamp(c.getContext("2d"), name, 0, 0, col); c.setAttribute("aria-hidden", "true"); return c; }
+  /* the holiday: the hero on his ground in the light, presents, the air full of snow, hearts, leaves; before the day only his shadow */
+  function paint(q) {
+    const c = q.x, W = q.cv.width, H = q.cv.height, s = SKY[stem(q.e)] || [1, "#120d3a", "#54409c", "bits", "#ffc94a", "#8ad0ff"], y = H - 9, m = W >> 1, g = GROUND[s[0]], im = picture("w" + String(s[0]).padStart(2, "0") + ".webp"), n = W >> 2;
+    for (let i = 0; i < y; i += 4) { c.fillStyle = rgba(mix(s[1], s[2], i / y), 1); c.fillRect(0, i, W, 4); }
+    const fly = far => { for (let i = far ? 0 : 1; i < n; i += 2) { const r = (i * 7919 % 97) / 97, up = s[3] === "foam" || s[3] === "lamp", v = s[3] === "star" ? .02 : far ? .12 : .22, u = (t * v + (i * 2749 % 101) / 101 * (H + 10)) % (H + 10) - 5, x = (r * W * 1.7 + i * 11 + (s[3] === "star" ? 0 : Math.sin(t * .02 + i) * 5)) % W, k = PIC[s[3]], tw = s[3] !== "star" || Math.sin(t * .05 + i * 2) > -.3; if (tw) { c.globalAlpha = far ? .55 : 1; stamp(c, far && k[0].length > 3 ? "snow" : s[3], x, up ? H - u : u, i % 3 ? { a: s[4], b: s[5] } : { a: s[5], b: s[4] }); } } c.globalAlpha = 1; };
+    fly(true); light(c, m, y - 9, 30, q.on ? "#ffd06a" : "#8f7cff", q.on ? .8 : .5);
+    if (im.ok) for (let x = m % 16 - 16; x < W; x += 16) c.drawImage(im.im, g[0], g[1], 16, 9, x, y, 16, 9); else { c.fillStyle = "#1c0f3f"; c.fillRect(0, y, W, 9); }
+    if (q.on) { stamp(c, "gift", m - 34, y - 9, wrap("#ff6a5a", "#c83a3a", "#ffe08a")); stamp(c, "gift", m + 21, y - 9, wrap("#5ad0a0", "#2a9a78", "#fff2c0")); if (q.e.gems) stamp(c, "gem", m + 23, y - 20 + (still ? 0 : Math.round(Math.sin(t * .05) * 1.5)), GEM); }
+    const h = q.e.heroes && q.e.heroes[0], beat = t % 260, up = !still && q.on && beat < 24 ? Math.round(Math.sin(beat / 24 * Math.PI) * 9) : 0;
+    if (h === undefined) stamp(c, "gift", m - 6, y - 9, wrap("#ffc94a", "#d68a1c", "#ff5a5a")); else if (q.on) drawHero(c, h, up > 1 ? HERO.jump : !still && beat > 120 ? HERO.run[(t >> 2) % 6] : 0, m, y + 1 - up); else c.drawImage(shade(h, "#0c0722"), m - 13, y - 21);
+    fly(false);
+  }
+  const shades = {};
+  function shade(h, col) { const k = h + col, was = shades[k]; if (was && was.ok) return was; const f = canvas(26, 22), c = f.getContext("2d"), p = picture("heroes.webp"); drawHero(c, h, 0, 13, 22); c.globalCompositeOperation = "source-atop"; c.fillStyle = col; c.fillRect(0, 0, 26, 22); f.ok = p.ok; return shades[k] = f; }
+
+  /* ---------------- the window */
+  function card(e, live) {
+    const a = el("article", "ev" + (live ? " live" : "")), cv = el("canvas", "px-canvas"), code = live ? seek(e) : ""; cv.setAttribute("aria-hidden", "true"); a.append(cv); scenes.push({ e, cv, on: live, x: null });
+    const name = title(e), h = el("h3", "ev-name", name); h.style.setProperty("--long", name.length); a.append(h, el("p", "ev-days", span(e)));
+    if (code) {
+      const line = el("div", "ev-code"), out = el("output", "", code), b = el("button", "btn gold", T.copy); out.style.setProperty("--long", code.length); out.setAttribute("aria-label", T.code + ": " + code); b.type = "button"; b.addEventListener("click", () => copy(code, b, out)); line.append(out, b); a.append(line);
+    } else a.append(el("p", "ev-shut", live ? T.later : put(T.locked, days.format(new Date(start(e))))));
+    const clock = el("p", "ev-left"); a.append(clock); a.tick = () => { clock.textContent = put(live ? T.left : T.begins, left((live ? end(e) : start(e)) - now())); };
+    const got = el("ul", "ev-gifts"), gift = (pic, big, small) => { const li = el("li"), w = el("span"); w.append(el("strong", "", big)); if (small) w.append(el("small", "", small)); li.append(pic, w); got.append(li); };
+    for (const i of e.heroes || []) { const l = i - 250, face = el("canvas", "px-canvas"); face.width = 26; face.height = 22; shape(face, 26, 22, Math.max(1, Math.round(1.5 * dots()))); face.setAttribute("aria-hidden", "true"); const draw = () => { const c = face.getContext("2d"); c.clearRect(0, 0, 26, 22); if (live) drawHero(c, i, 0, 13, 22); else c.drawImage(shade(i, "#a596d0"), 0, 0); }; picture("heroes.webp").wait.then(draw); if (live && typeof HEROES !== "undefined") gift(face, HEROES.names[i][column], l < 0 ? "" : HEROES.titles[l][column] + ". " + put(T.set, HEROES.sets[Math.floor(l / 3)][column])); else gift(face, l < 0 ? T.random : T.legend, ""); }
+    if (e.random) gift(icon("gift", wrap("#ffc94a", "#d68a1c", "#ff5a5a"), 2), e.random > 1 ? T.random + " × " + e.random : T.random); if (e.shots) gift(icon("gift", wrap("#5ad0a0", "#2a9a78", "#fff2c0"), 2), e.shots > 1 ? T.shot + " × " + e.shots : T.shot);
+    if (e.gems) gift(icon("gem", GEM, 2.5), put(T.gems, e.gems)); a.append(got);
+    if (code) a.append(el("p", "ev-how soon", put(T.wait, days.format(new Date(start({ from: e.until }))))));
+    return a;
+  }
+  function copy(code, b, out) {
+    const done = () => { b.textContent = T.copied; b.classList.add("done"); effect("coin", true); clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = T.copy; b.classList.remove("done"); }, 2200); };
+    const old = () => { const r = document.createRange(), s = getSelection(); r.selectNodeContents(out); s.removeAllRanges(); s.addRange(r); try { if (document.execCommand("copy")) done(); } catch (q) { /* the code stays marked */ } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, old); else old();
+  }
+  const lives = () => all.filter(on).sort((a, b) => end(a) - end(b)), coming = () => all.filter(e => start(e) > now()).sort((a, b) => start(a) - start(b)), sign = () => lives().map(e => e.id).join() + "|" + (coming()[0] || { id: "" }).id;
+  function fill() {
+    const l = lives(), c = coming(), main = l.length ? l : c.splice(0, 1); shown = sign(); scenes = []; room.textContent = "";
+    if (!main.length) { room.append(el("p", "ev-none", T.none)); return; }
+    for (const e of main) room.append(card(e, l.length > 0)); if (l.length) room.append(el("p", "ev-how", T.how));
+    if (c.length) {
+      const h = el("h3", "ev-next", T.next), ol = el("ol", "ev-list");
+      for (const e of c.slice(0, 4)) { const li = el("li"), pic = el("canvas", "px-canvas"), w = el("span"), i = e.heroes && e.heroes[0]; pic.width = 26; pic.height = 22; shape(pic, 26, 22, Math.max(1, Math.round(1.5 * dots()))); pic.setAttribute("aria-hidden", "true"); if (i !== undefined) picture("heroes.webp").wait.then(() => pic.getContext("2d").drawImage(shade(i, "#8c7cc0"), 0, 0)); w.append(el("strong", "", title(e)), el("small", "", span(e))); li.append(pic, w, el("em", "", ahead.format(Math.ceil((start(e) - now()) / DAY), "day"))); ol.append(li); }
+      room.append(h, ol);
+    }
+    fit(); tick();
+  }
+  function fit() { const d = dots(); for (const q of scenes) { const w = q.cv.parentNode.clientWidth, k = Math.max(1, Math.round(3 * d)); shape(q.cv, q.cv.width = Math.ceil(w * d / k), q.cv.height = innerHeight < 480 ? 38 : 50, k); q.x = q.cv.getContext("2d", { alpha: false }); q.x.imageSmoothingEnabled = false; paint(q); } }
+  function tick() { if (sign() !== shown) { fill(); label(); return; } for (const a of room.children) if (a.tick) a.tick(); }
+  function loop() { raf = requestAnimationFrame(loop); if (++beat % 2 || !box.open) return; t += 2; for (const q of scenes) paint(q); }
+  /* the button on the first screen: what goes on now, or how long it is to the next holiday */
+  function label() {
+    const l = lives(), c = coming(); door.hidden = !l.length && !c.length; if (door.hidden) return; const e = l[0] || c[0], old = (() => { try { return localStorage.getItem("thalyx-event"); } catch (q) { return null; } })();
+    door.classList.toggle("live", l.length > 0); door.classList.toggle("fresh", l.some(q => !(old || "").split(",").includes(q.id))); $("b", door).textContent = l.length ? title(e) : T.h; $("small", door).textContent = l.length ? T.here : title(e) + ", " + ahead.format(Math.ceil((start(e) - now()) / DAY), "day");
+  }
+  /* the list, once; the time is the one of the server that sent it, when the clock of the visitor is wrong */
+  const ask = () => asked || (asked = fetch("events.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; const d = Date.parse(r.headers.get("date") || ""); if (d && Math.abs(d - Date.now()) > 9e5) shift = d - Date.now(); return r.json(); }).then(j => { all = (j.events || []).filter(e => e && typeof e.id === "string" && start(e) < end(e)); label(); }).catch(() => { asked = null; }));
+  function open() {
+    if (box.open) return; box.showModal(); box.scrollTop = 0; effect("select", true); document.documentElement.classList.add("feasting"); fill();
+    Promise.all([ask(), page.book(), picture("heroes.webp").wait]).then(() => { if (!box.open) return; fill(); try { localStorage.setItem("thalyx-event", lives().map(e => e.id).join()); } catch (q) { /* it is simply not kept */ } label(); });
+    if (!still) loop(); box.clock = setInterval(tick, 1000);
+  }
+  box.addEventListener("close", () => { cancelAnimationFrame(raf); clearInterval(box.clock); document.documentElement.classList.remove("feasting"); });
+  box.addEventListener("click", e => { if (e.target === box || e.target.closest(".shut")) box.close(); });
+  door.addEventListener("click", open); $("canvas", door).replaceWith(icon("gift", wrap("#ff6a5a", "#c83a3a", "#ffe08a"), 2.5));
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href="#events"]'); if (a) { e.preventDefault(); e.stopPropagation(); open(); } }, true);
+  addEventListener("resize", () => { if (box.open) fit(); }); setInterval(() => { if (asked && !box.open) label(); }, 60000);
+  if (location.hash === "#events") { history.replaceState(history.state, "", location.pathname + location.search); open(); } else if (document.readyState === "complete") ask(); else addEventListener("load", () => setTimeout(ask, 400));
+  return { open };
+}
 /* The page itself: the first screen, the road of lights, the bosses, the heroes, the game for two, the dawn. No other scripts, no counters. */
 (() => {
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
@@ -665,7 +775,7 @@ function eyeball(ctx, x, y, w, hw, open, hh, r, ix, iy) {
   world.addEventListener("contextmenu", e => e.preventDefault());
 
   /* ------------------------------------------------ the game on this screen: play.js is loaded when the page has come to rest, or at once when somebody wants to play */
-  let coming = null, pick = null; const runs = $$(".run-now"), quiet = () => { try { return !!JSON.parse(localStorage.getItem("thalyx-run")).mute; } catch (e) { return false; } };
+  const feast = $("#events"); let coming = null, pick = null; const runs = $$(".run-now"), quiet = () => { try { return !!JSON.parse(localStorage.getItem("thalyx-run")).mute; } catch (e) { return false; } };
   const arcade = () => coming || (coming = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "play.js"; s.onload = () => ok(game = Arcade(desk)); s.onerror = () => { coming = null; s.remove(); no(); }; document.body.append(s); }));
   function launch(o) { runs.forEach(b => b.classList.add("wait")); if (!quiet() && !loud) hear(true); arcade().then(g => g.start(o || (pick === null ? undefined : { world: pick }))).catch(() => {}).finally(() => runs.forEach(b => b.classList.remove("wait"))); }
   const desk = {
@@ -675,7 +785,7 @@ function eyeball(ctx, x, y, w, hw, open, hh, r, ix, iy) {
     home(w) { scene.live = null; begun = false; pick = null; purse.textContent = run.coins; scene.fit(); go(w); }
   };
   for (const b of runs) b.addEventListener("click", () => launch()); world.addEventListener("click", () => { if (!plays()) launch(); });
-  addEventListener("keydown", e => { const a = document.activeElement; if (!plays() && !e.repeat && (e.code === "Space" || (a === world && e.code === "Enter")) && (a === world || a === document.body) && first.getBoundingClientRect().bottom > innerHeight * .4) { e.preventDefault(); launch(); } });
+  addEventListener("keydown", e => { const a = document.activeElement; if (!plays() && !feast.open && !e.repeat && (e.code === "Space" || (a === world && e.code === "Enter")) && (a === world || a === document.body) && first.getBoundingClientRect().bottom > innerHeight * .4) { e.preventDefault(); launch(); } });
   addEventListener("load", () => setTimeout(() => { if (!(navigator.connection && navigator.connection.saveData) || location.hash.startsWith("#duel")) arcade().catch(() => {}); }, location.hash.startsWith("#duel") ? 0 : 1800));
   function pause(p) { playing = !p; hold.classList.toggle("off", p); hold.title = p ? hold.dataset.go : hold.dataset.pause; hold.setAttribute("aria-label", hold.title); }
   hold.addEventListener("click", () => pause(playing)); pause(still);
@@ -784,6 +894,7 @@ function eyeball(ctx, x, y, w, hw, open, hh, r, ix, iy) {
 
   /* ------------------------------------------------ 340 heroes: a menu of pages, as in the shop of the game. A page is a canvas with the heroes and a grid of buttons over it */
   const box = $("#menu"), leaves = $("#leaves"), chosen = $("#chosen"), hx = chosen.getContext("2d", { alpha: false }), hname = $("#hname"), hkind = $("#hkind"), hset = $("#hset"), seek = $("#seek"), nobody = $("#nobody"), pager = $("#pager"), leafAt = $("#leaf"), folio = $("#folio"), flips = $$(".flip"), column = ["en", "ru", "uk", "es", "pt"].indexOf(lang);
+  let names340 = null; const book = () => names340 || (names340 = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "heroes.js"; s.onload = ok; s.onerror = () => { names340 = null; s.remove(); no(); }; document.body.append(s); }));      // the names of the heroes, once for everybody
   const ROW = 34, OWN = 250, plain = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
   const menu = {
     t: 0, who: 0, hop: 0, ready: false, kind: "all", word: "", list: [], page: 0, count: 1, x: 0, w: 1, goal: 0, sent: -1e9, sheets: [],
@@ -794,8 +905,8 @@ function eyeball(ctx, x, y, w, hw, open, hh, r, ix, iy) {
       chosen.style.width = chosen.style.height = ""; const q = Math.round((innerWidth < 1000 ? 4 : 10) * d); shape(chosen, chosen.width = Math.floor(chosen.clientWidth * d / q), chosen.height = Math.floor(chosen.clientHeight * d / q), q); hx.imageSmoothingEnabled = false; if (this.ready) this.build(first);
     },
     wake() {
-      const s = document.createElement("script"), again = () => { if (this.ready) this.floor = this.ground(); this.all = this.dirty = true; }; picture("heroes.webp").wait.then(again); picture("w15.webp").wait.then(again); document.body.append(s); s.src = "heroes.js";
-      s.onload = () => { const words = (h, c) => plain([HEROES.names[h][c], ...(h < OWN ? [] : [HEROES.titles[h - OWN][c], HEROES.sets[Math.floor((h - OWN) / 3)][c]])].join(" ")); this.hay = [0, 1, 2, 3, 4].map(c => HEROES.names.map((_, h) => words(h, c))); this.ready = true; this.sift(); };
+      const again = () => { if (this.ready) this.floor = this.ground(); this.all = this.dirty = true; }; picture("heroes.webp").wait.then(again); picture("w15.webp").wait.then(again);
+      book().then(() => { const words = (h, c) => plain([HEROES.names[h][c], ...(h < OWN ? [] : [HEROES.titles[h - OWN][c], HEROES.sets[Math.floor((h - OWN) / 3)][c]])].join(" ")); this.hay = [0, 1, 2, 3, 4].map(c => HEROES.names.map((_, h) => words(h, c))); this.ready = true; this.sift(); }).catch(() => {});
     },
     /* who is shown: one of the three kinds, and those whose name, title or collection has the word in it */
     sift() {
@@ -1002,6 +1113,8 @@ function eyeball(ctx, x, y, w, hw, open, hh, r, ix, iy) {
     const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return; const to = document.getElementById(a.hash.slice(1)); if (!to) return;
     e.preventDefault(); to.scrollIntoView(); if (!to.hasAttribute("tabindex")) { to.tabIndex = -1; to.style.outline = "none"; to.addEventListener("blur", () => { to.removeAttribute("tabindex"); to.style.outline = ""; }, { once: true }); } to.focus({ preventScroll: true });
   });
+  /* the holidays and their promo codes: fest.js */
+  Fest({ $, lang, still, dots, shape, effect, book });
   const float = $(".float"); new IntersectionObserver(e => float.classList.toggle("on", !e[0].isIntersecting)).observe(first);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { scene.fit(); scene.dirty = true; });
   requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); });
