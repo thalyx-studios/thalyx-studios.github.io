@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru" data-game="soon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THALYX-2D: пиксельный платформер для Android</title>
+<meta name="description" content="Король теней погасил пятнадцать маяков. Беги с искрой прямо на сайте, а в полной игре тебя ждут 105 уровней, 15 боссов и 340 героев. Бесплатно, без интернета.">
+<meta name="theme-color" content="#070618">
+<link rel="canonical" href="https://thalyx-studios.github.io/ru.html">
+<link rel="alternate" hreflang="en" href="https://thalyx-studios.github.io/">
+<link rel="alternate" hreflang="ru" href="https://thalyx-studios.github.io/ru.html">
+<link rel="alternate" hreflang="uk" href="https://thalyx-studios.github.io/uk.html">
+<link rel="alternate" hreflang="es" href="https://thalyx-studios.github.io/es.html">
+<link rel="alternate" hreflang="pt" href="https://thalyx-studios.github.io/pt.html">
+<link rel="alternate" hreflang="x-default" href="https://thalyx-studios.github.io/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THALYX-2D">
+<meta property="og:title" content="THALYX-2D: пиксельный платформер для Android">
+<meta property="og:description" content="Король теней погасил пятнадцать маяков. Беги с искрой прямо на сайте, а в полной игре тебя ждут 105 уровней, 15 боссов и 340 героев. Бесплатно, без интернета.">
+<meta property="og:url" content="https://thalyx-studios.github.io/ru.html">
+<meta property="og:image" content="https://thalyx-studios.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="thalyx.woff2" as="font" type="font/woff2" crossorigin>
+<script>function fine(){document.documentElement.style.setProperty("--dpr",window.devicePixelRatio||1)}fine()</script>
+<link rel="stylesheet" href="site.css">
+<noscript><style>.bosses .scene,.bosses .tiles button{background-image:url(bosses.webp)}.deck,.hint,.tools,.hands,.tune,.menu,.run-now{display:none}</style></noscript>
+<script src="release.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"THALYX-2D","url":"https://thalyx-studios.github.io/ru.html","description":"Король теней погасил пятнадцать маяков. Беги с искрой прямо на сайте, а в полной игре тебя ждут 105 уровней, 15 боссов и 340 героев. Бесплатно, без интернета.","image":"https://thalyx-studios.github.io/share.jpg","genre":["Platformer","Arcade"],"gamePlatform":"Android","operatingSystem":"Android 7.0+","applicationCategory":"GameApplication","playMode":["SinglePlayer","CoOp"],"inLanguage":["en","ru","uk","es","pt"],"author":{"@type":"Organization","name":"THALYX STUDIOS","url":"https://thalyx-studios.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#trailer">К содержанию</a>
+<main>
+<div class="first" id="game">
+  <canvas id="world" class="px-canvas" tabindex="0" role="img" aria-label="Живой уровень игры ночью. Герой сам бежит с искрой к маяку. Касание или пробел начинает игру."></canvas>
+  <header class="top">
+    <nav class="parts" aria-label="Разделы"><a href="#trailer">Трейлер</a><a href="#road">Миры</a><a href="#bosses">Боссы</a><a href="#heroes">Герои</a><a href="#together">Вдвоём</a><a href="#questions">Вопросы</a></nav>
+    <div class="tools">
+      <button class="voice" type="button" data-on="Включить звук" data-off="Выключить звук" aria-label="Включить звук"><i></i></button>
+      <button class="hold" type="button" data-pause="Пауза" data-go="Продолжить" aria-label="Пауза"><i></i></button>
+    </div>
+    <nav class="langs" aria-label="Язык страницы"><a href="index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="page">RU</a><a href="uk.html" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="es.html" hreflang="es" lang="es" data-lang="es">ES</a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">PT</a></nav>
+  </header>
+  <div class="title">
+    <h1 class="logo px"><span class="sh" aria-hidden="true">THALYX-2D</span><span class="fg">THALYX-2D</span></h1>
+    <p class="lead">Король теней погасил пятнадцать маяков. Зажги их снова.</p>
+    <p class="what">Пиксельный платформер для Android. Бесплатно, работает без интернета.</p>
+    <p class="hint" role="status"></p>
+    <div class="acts">
+      <button class="btn gold run-now" type="button">Играть</button>
+      <a class="btn plain trailer" href="#trailer" data-play>Смотреть трейлер</a>
+      <p class="soon">Скоро в Google Play</p>
+      <a class="btn cream store" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Предрегистрация в Google Play</span><span class="s-out">Установить из Google Play</span></a>
+    </div>
+  </div>
+  <div class="deck">
+    <ol class="lamps" aria-label="Пятнадцать маяков: выбери мир"><li><button type="button" aria-label="1. Весенняя долина"></button></li><li><button type="button" aria-label="2. Летнее побережье"></button></li><li><button type="button" aria-label="3. Осенний лес"></button></li><li><button type="button" aria-label="4. Зимние вершины"></button></li><li><button type="button" aria-label="5. Горячие источники"></button></li><li><button type="button" aria-label="6. Пещеры и лаборатории"></button></li><li><button type="button" aria-label="7. Ночь Хэллоуина"></button></li><li><button type="button" aria-label="8. Изумрудные джунгли"></button></li><li><button type="button" aria-label="9. Конфетное королевство"></button></li><li><button type="button" aria-label="10. Коралловые глубины"></button></li><li><button type="button" aria-label="11. Пиратские моря"></button></li><li><button type="button" aria-label="12. Заводной город"></button></li><li><button type="button" aria-label="13. Небесные острова"></button></li><li><button type="button" aria-label="14. Лунная база"></button></li><li><button type="button" aria-label="15. Царство теней"></button></li></ol>
+    <div class="now">
+      <p class="now-name" style="--long:21" aria-live="polite">Весенняя долина</p>
+      <p class="purse" title="Монеты"><i class="coin" aria-hidden="true"></i><span class="sr">Монеты: </span><output id="coins">0</output></p>
+      <p class="now-rule" data-all="Все пятнадцать маяков горят! В игре ради них придётся пройти 105 уровней.">Шляпки грибов подбрасывают, а по радуге можно бежать.</p>
+    </div>
+  </div>
+</div>
+
+<section class="film" id="trailer">
+  <div class="wrap">
+    <h2 class="px tall"><span class="sh" aria-hidden="true">Трейлер</span><span class="fg">Трейлер</span></h2>
+    <p>Пятьдесят секунд, снятых прямо в игре.</p>
+    <div class="screen"><video src="trailer_ru.mp4" data-poster="poster.jpg" preload="none" playsinline width="1920" height="1080"></video><button class="play" type="button" aria-label="Включить трейлер"><i></i></button></div>
+  </div>
+</section>
+
+<section class="road" id="road">
+  <div class="wrap two">
+    <h2 class="px tall"><span class="sh" aria-hidden="true">Дорога огней</span><span class="fg">Дорога огней</span></h2>
+    <div class="copy"><p>Пятнадцать маяков светили над Таликсом, по одному в каждом мире, и их огни складывались в одну дорогу. Потом над последним открылся фиолетовый глаз, и огни погасли один за другим. Ден и Надин, хранители первого маяка, успели спасти его искру. Теперь они несут её из мира в мир.</p><p>В каждом мире шесть этапов и уровень с боссом. Дорог в уровне две: нижняя проще, верхняя богаче.</p></div>
+  </div>
+  <canvas id="map" class="px-canvas" role="img" aria-label="Карта пятнадцати миров с маяками"></canvas>
+  <div class="stops-box">
+    <ol class="stops" tabindex="-1"><li class="on"><h3>Весенняя долина</h3><p>Шляпки грибов подбрасывают, а по радуге можно бежать.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Летнее побережье</h3><p>Песок осыпается и затягивает, из моря выпрыгивают рыбы.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Осенний лес</h3><p>Кроны осыпаются под ногами, а кабан пробивает стены.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Зимние вершины</h3><p>Лёд скользит. Северное сияние держит, как мост.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Горячие источники</h3><p>Гейзеры бьют по очереди. Встань вовремя, и струя поднимет.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Пещеры и лаборатории</h3><p>Здесь темно. Светят лампы, кристаллы и сам герой.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Ночь Хэллоуина</h3><p>Некоторые камни есть, только пока ты на них смотришь.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Изумрудные джунгли</h3><p>Подвесные мосты прогибаются, над пропастью качаются маятники.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Конфетное королевство</h3><p>Карамель липнет к ногам, а ленты везут сами.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Коралловые глубины</h3><p>Столбы пузырей поднимают наверх.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Пиратские моря</h3><p>Пушки, качели и бочка, которой пробивают стены.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Заводной город</h3><p>Блоки появляются и исчезают в такт часам.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Небесные острова</h3><p>Ветер толкает в бок, а острова соединяет радуга.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Лунная база</h3><p>Притяжение слабое, и прыжок намного выше.</p><a class="link" href="#game">Играть в этом мире</a></li><li><h3>Царство теней</h3><p>Здесь пригодится всё, чему научили остальные миры.</p><a class="link" href="#game">Играть в этом мире</a></li></ol>
+    <button class="step prev" type="button" aria-label="Предыдущий мир"><i></i></button><button class="step next" type="button" aria-label="Следующий мир"><i></i></button>
+  </div>
+</section>
+
+<section class="bosses" id="bosses">
+  <div class="wrap">
+    <div class="b-head"><h2 class="px"><span class="sh" aria-hidden="true">15 боссов</span><span class="fg">15 боссов</span></h2><p>У каждого своя арена, своя музыка и своё слабое место. Выбери босса, и узнаешь, как его победить.</p></div>
+    <figure class="b-stage"><div class="scene" id="scene" style="background-position:100% 100%"><video id="fight" muted loop playsinline preload="none" width="864" height="528" aria-hidden="true" tabindex="-1"></video></div><figcaption aria-live="polite"><strong id="bname">Король теней</strong> <span id="bhint">Зажги все три хрустальные лампы.</span></figcaption></figure>
+    <div class="b-list"><ul class="tiles"><li><button type="button" aria-pressed="false" style="--x:0.272%;--y:6.383%;--cx:0;--cy:0;--fx:66;--fy:112"><span class="sr"><span class="n">Шмелиная королева</span>. <span class="h">Прыгни на её цветок, пока она пьёт.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:42.799%;--y:6.383%;--cx:288;--cy:0;--fx:379;--fy:132"><span class="sr"><span class="n">Краб-маяк</span>. <span class="h">Прячься от прибоя на камнях.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:92.935%;--y:5.585%;--cx:576;--cy:0;--fx:748;--fy:106"><span class="sr"><span class="n">Пугало-жнец</span>. <span class="h">Пусть серп подрубит его шест.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:4.348%;--y:29.787%;--cx:0;--cy:176;--fx:96;--fy:306"><span class="sr"><span class="n">Снеговик-великан</span>. <span class="h">Пусть с разбегу врежется в стену.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:39.130%;--y:26.596%;--cx:288;--cy:176;--fx:348;--fy:264"><span class="sr"><span class="n">Каппа из онсэна</span>. <span class="h">Замани его на гейзер.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:89.402%;--y:27.660%;--cx:576;--cy:176;--fx:722;--fy:272"><span class="sr"><span class="n">Робо-голем</span>. <span class="h">Замани его под электроблоки.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:5.978%;--y:49.202%;--cx:0;--cy:352;--fx:108;--fy:434"><span class="sr"><span class="n">Адский дракон</span>. <span class="h">Скорми ему остывший камень.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:53.261%;--y:53.191%;--cx:288;--cy:352;--fx:456;--fy:482"><span class="sr"><span class="n">Нефритовый хамелеон</span>. <span class="h">Ударь золотой блок и урони плод.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:94.565%;--y:52.394%;--cx:576;--cy:352;--fx:760;--fy:458"><span class="sr"><span class="n">Барон Бонбон</span>. <span class="h">Отскочи от жвачки на его купол.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:7.065%;--y:76.596%;--cx:0;--cy:528;--fx:116;--fy:660"><span class="sr"><span class="n">Кракен</span>. <span class="h">Замани щупальце в открытую раковину.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:60.870%;--y:76.596%;--cx:288;--cy:528;--fx:524;--fy:658"><span class="sr"><span class="n">Капитан-призрак</span>. <span class="h">Прыгни на бочонок и забей его в пушку.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:89.130%;--y:75.532%;--cx:576;--cy:528;--fx:720;--fy:632"><span class="sr"><span class="n">Заводная кукушка</span>. <span class="h">Доедь на минутной стрелке до кукушки.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:0.000%;--y:100.000%;--cx:0;--cy:704;--fx:50;--fy:828"><span class="sr"><span class="n">Птица-гром</span>. <span class="h">Иди против ветра и прыгни ей на голову.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:56.250%;--y:98.670%;--cx:288;--cy:704;--fx:478;--fy:806"><span class="sr"><span class="n">Повелитель НЛО</span>. <span class="h">Отключи оба пилона сразу.</span></span></button></li><li><button type="button" aria-pressed="true" style="--x:90.353%;--y:100.000%;--cx:576;--cy:704;--fx:729;--fy:836"><span class="sr"><span class="n">Король теней</span>. <span class="h">Зажги все три хрустальные лампы.</span></span></button></li></ul><p class="small">Огненные шары не обязательны: любого можно одолеть и без них.</p></div>
+  </div>
+</section>
+
+<section class="heroes" id="heroes">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">340 героев</span><span class="fg">340 героев</span></h2>
+    <div class="copy"><p>Рыцарь, робот, ведьма, космонавт, банан. Двести пятьдесят героев открываются за монеты, собранные в уровнях. Ещё девяносто легендарных продаются в коллекциях, но пройти игру можно и без них.</p><p>Снаряд выбирается отдельно, у каждого своя анимация и свой след.</p></div>
+  </div>
+  <div class="wrap menu" id="menu" role="group" aria-label="Выбор героя" data-first="Доступен с самого начала" data-coins="Открывается за монеты" data-set="Коллекция «*»">
+    <div class="card">
+      <canvas id="chosen" class="px-canvas" aria-hidden="true"></canvas>
+      <p class="who" aria-live="polite"><strong id="hname">ДЕН</strong><span id="hkind">Доступен с самого начала</span><span id="hset"></span></p>
+      <div class="pick-acts"><button class="btn gold" type="button" id="use">Играть этим героем</button><button class="btn plain" type="button" id="dice">Случайный герой</button></div>
+    </div>
+    <div class="cast">
+      <div class="sift">
+        <fieldset class="seg"><legend class="sr">Показать</legend><label><input type="radio" name="kind" value="all" checked><span>Все <b>340</b></span></label><label><input type="radio" name="kind" value="coins"><span>За монеты <b>250</b></span></label><label><input type="radio" name="kind" value="sets"><span>Коллекции <b>90</b></span></label></fieldset>
+        <div class="seek"><input type="search" id="seek" placeholder="Найти по имени" aria-label="Найти по имени" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="24"></div>
+      </div>
+      <div class="hall"><div class="leaves" id="leaves"></div><p class="nobody" id="nobody" hidden>Никого не нашлось. Попробуй другое имя.</p></div>
+      <div class="pager" id="pager"><button class="flip" type="button" aria-label="Предыдущая страница"><i></i></button><input type="range" id="leaf" min="1" max="10" step="1" value="1" aria-label="Страница"><span id="folio" aria-hidden="true">1 / 10</span><button class="flip on" type="button" aria-label="Следующая страница"><i></i></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="together" id="together">
+  <div class="wrap">
+    <div class="t-copy"><h2 class="px tall"><span class="sh" aria-hidden="true">Вдвоём</span><span class="fg">Вдвоём</span></h2><p>Два телефона, два экрана, одно приключение. Создай комнату, друг найдёт её, и вы побежите вместе. Интернет не нужен: хватит общей сети <span class="nb">Wi-Fi</span> или точки доступа на одном из телефонов.</p><p>Усиления, монеты и жизни общие. А если телефон один, играйте по очереди: кто потерял жизнь, передаёт ход.</p></div>
+    <div class="phones" role="img" aria-label="Два телефона показывают один уровень: на одном за Деном, на другом за Надин"><div class="phone a"><canvas id="phoneA"></canvas></div><div class="phone b"><canvas id="phoneB"></canvas></div></div>
+  </div>
+</section>
+
+<section class="comfort" id="comfort">
+  <div class="wrap">
+    <div class="c-head"><h2 class="px"><span class="sh" aria-hidden="true">Удобно на телефоне</span><span class="fg">Удобно на телефоне</span></h2><p>Кнопки под твои пальцы: джойстик или стрелки, на любом месте и любого размера. Попробуй прямо здесь.</p></div>
+    <div class="hands">
+      <div class="phone" id="mine" data-stick="Джойстик" data-jump="Прыжок" data-run="Бег" data-pause="Пауза"><canvas id="phoneC" role="img" aria-label="Телефон с уровнем игры. Его кнопки можно нажимать и перетаскивать."></canvas></div>
+      <p class="carry">Нажми на прыжок или перетащи любую кнопку на другое место. <button class="link" type="button" id="tidy">Вернуть как было</button></p>
+      <div class="knobs">
+        <fieldset class="seg"><legend>Управление</legend><label><input type="radio" name="ctype" value="stick" checked><span>Джойстик</span></label><label><input type="radio" name="ctype" value="arrows"><span>Стрелки</span></label></fieldset>
+        <label class="size"><span>Размер кнопок,</span> <span id="bigNow">130</span> %<input id="big" type="range" min="80" max="200" step="5" value="130"></label>
+        <fieldset class="seg"><legend>Скорость игры, %</legend><label><input type="radio" name="speed" value="100" checked><span>100</span></label><label><input type="radio" name="speed" value="85"><span>85</span></label><label><input type="radio" name="speed" value="70"><span>70</span></label></fieldset>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Своя музыка в каждом уровне</dt><dd>Чиптюн и звуки мира: птицы, прибой, ветер, капли в пещерах. Включи звук, и страница сыграет эти темы на синтезаторе самой игры. <button class="link tune" type="button" data-on="Включить музыку" data-off="Выключить музыку">Включить музыку</button></dd></div>
+      <div><dt>Есть что искать</dt><dd class="finds"><span><i class="f1"></i>315 звёзд</span><span><i class="f2"></i>90 тайников</span><span><i class="f3"></i>600 медалей</span></dd></div>
+      <div><dt>Сложность на выбор</dt><dd>Три скорости и три, пять или девять жизней. Геймпад и клавиатура тоже работают.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">Вопросы</span><span class="fg">Вопросы</span></h2>
+    <div class="qa"><details class="q-soon"><summary>Когда выйдет игра?</summary><p>Она готовится к выпуску в Google Play. Как только игра появится там, на этой странице появится кнопка «Установить».</p></details><details><summary>Сколько стоит игра?</summary><p>Нисколько. Все 105 уровней проходятся бесплатно. В магазине игры есть необязательные покупки: коллекции героев и пакеты алмазов.</p></details><details><summary>Есть ли реклама?</summary><p>Только по твоему желанию: посмотри короткий ролик, если хочешь открыть скин бесплатно. Сама по себе реклама не включается.</p></details><details><summary>Нужен ли интернет?</summary><p>Нет, ни для уровней, ни для игры вдвоём. Он нужен только для рекламных роликов, покупок и промокодов.</p></details><details><summary>На каких устройствах она работает?</summary><p>На телефонах и планшетах с Android 7.0 и новее.</p></details><details><summary>На каких языках?</summary><p>На русском, украинском, английском, испанском и португальском.</p></details><details><summary>Можно перенести прогресс на другой телефон?</summary><p>Да. В настройках скопируй код прогресса и вставь его на новом телефоне. Купленные коллекции вернёт Google Play.</p></details><details><summary>Какие данные собирает игра?</summary><p>Никаких: в ней нет ни учётных записей, ни аналитики. Рекламные ролики показывает Google AdMob, и что при этом передаётся, описано в <a href="privacy.html#ru">политике конфиденциальности</a>.</p></details><details><summary>Нашлась ошибка или есть идея?</summary><p>Напиши на <a href="mailto:splavskijdanil247@gmail.com">splavskijdanil247@gmail.com</a>.</p></details></div>
+  </div>
+</section>
+
+<section class="dawn" id="dawn">
+  <canvas id="hill" class="px-canvas" role="img" aria-label="Ночь на холме первого маяка: он горит, рядом стоят Ден и Надин, а на горах ждут четырнадцать тёмных маяков"></canvas>
+  <div class="wrap">
+    <h2 class="px tall"><span class="sh" aria-hidden="true">Первый маяк уже горит</span><span class="fg">Первый маяк уже горит</span></h2>
+    <p>Осталось четырнадцать.</p>
+    <div class="acts">
+      <p class="soon">Скоро в Google Play</p>
+      <a class="btn gold store" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Предрегистрация в Google Play</span><span class="s-out">Установить из Google Play</span></a>
+      <button class="btn gold run-now" type="button">Играть</button>
+      <a class="btn plain" href="#game">В начало</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="studio">THALYX STUDIOS</p>
+    <p><a href="privacy.html#ru">Политика конфиденциальности</a> <a href="mailto:splavskijdanil247@gmail.com">splavskijdanil247@gmail.com</a></p>
+    <p class="langs"><a href="index.html" hreflang="en" lang="en" data-lang="en">English</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="page">Русский</a><a href="uk.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="es.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">Português</a></p>
+    <p class="marks">Google Play и Android являются товарными знаками Google LLC.</p>
+  </div>
+</footer>
+<button class="voice ear" type="button" data-on="Включить звук" data-off="Выключить звук" aria-label="Включить звук"><i></i></button>
+<a class="btn gold store float" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Предрегистрация в Google Play</span><span class="s-out">Установить из Google Play</span></a>
+<script type="application/json" id="words">{"best":"Рекорд: *","chase":"До рекорда *","chase_duel":"До друга *","record":"Новый рекорд!","duel":"Друг набрал * очков. Обгонишь?","duel_won":"Друг обогнан!","duel_lost":"До друга не хватило * очков","jump_touch":"Коснись и прыгнешь. Подержи и прыгнешь выше.","jump_mouse":"Клик или пробел: прыжок. Подержи, и он будет выше.","flash_touch":"Коснись ещё раз в воздухе: искра вспыхнет.","flash_mouse":"Нажми ещё раз в воздухе: искра вспыхнет.","fuel":"Искра догорает. Собирай монеты, они её питают.","foe":"Стрелка над боссом? Прыгай на него!","shade":"Тень гаснет от вспышки или от прыжка сверху.","world":"Мир *","lap":"Круг *","lit":"Маяк горит!","berry":"Щит","gem":"Огонь","orb":"Звезда","life":"Искра разгорелась","spark":"Искра","points":"Очки","pause":"Пауза","resume":"Продолжить","restart":"Начать заново","leave":"Выйти из игры","over":"Искра погасла","won":"Рассвет!","won_p":"Король теней побеждён, и все пятнадцать маяков горят.","on":"Бежать дальше","near":"До маяка оставалось * м","near_boss":"У босса оставалось","lights":"Маяки","coins":"Монеты","bosses":"Боссы","again":"Ещё раз","relight":"Зажечь снова","bank":"В копилке *","share":"Вызвать друга","copied":"Ссылка скопирована","share_text":"Мой результат в THALYX-2D: * очков. Обгонишь?","heroes":"Кто понесёт искру?","medal":"Новая медаль","medals":"Медали","full":"В полной игре 105 уровней, 340 героев и приключение вдвоём.","list":[["Первый огонь","Зажги маяк."],["Вспышка","Погаси тень вспышкой."],["Попрыгун","Прыгни на трёх врагов подряд, не касаясь земли."],["Ни царапины","Пройди три мира без единого удара."],["Победитель","Одолей босса."],["Разгон","Доведи множитель до ×5."],["На волоске","Зажги маяк, когда искра почти погасла."],["Копилка","Собери 300 монет за один забег."],["Семь огней","Зажги семь маяков за один забег."],["Укротитель","Победи Адского дракона."],["Звезда в руках","Поймай звезду."],["Рассвет","Зажги все пятнадцать маяков."]]}</script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

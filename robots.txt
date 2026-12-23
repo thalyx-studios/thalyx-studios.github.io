@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thalyx-studios.github.io/sitemap.xml

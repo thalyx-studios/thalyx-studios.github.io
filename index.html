@@ -1,141 +1,184 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-game="soon">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THALYX-2D — a retro pixel platformer</title>
-<meta name="description" content="Retro pixel platformer for Android: 105 levels, 15 worlds, 15 bosses, 250 characters and co-op over Wi-Fi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THALYX-2D: a pixel platformer for Android</title>
+<meta name="description" content="The Shadow King put out fifteen beacons. Run with the spark right on this page; the full game has 105 levels, 15 bosses and 340 heroes. Free and offline.">
+<meta name="theme-color" content="#070618">
+<link rel="canonical" href="https://thalyx-studios.github.io/">
+<link rel="alternate" hreflang="en" href="https://thalyx-studios.github.io/">
+<link rel="alternate" hreflang="ru" href="https://thalyx-studios.github.io/ru.html">
+<link rel="alternate" hreflang="uk" href="https://thalyx-studios.github.io/uk.html">
+<link rel="alternate" hreflang="es" href="https://thalyx-studios.github.io/es.html">
+<link rel="alternate" hreflang="pt" href="https://thalyx-studios.github.io/pt.html">
+<link rel="alternate" hreflang="x-default" href="https://thalyx-studios.github.io/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="THALYX-2D">
-<meta property="og:description" content="Retro pixel platformer: 105 levels, 15 worlds, 15 bosses and co-op over Wi-Fi.">
-<meta property="og:image" content="https://splavskijdanil77-coder.github.io/banner.jpg">
-<meta property="og:url" content="https://splavskijdanil77-coder.github.io/">
+<meta property="og:site_name" content="THALYX-2D">
+<meta property="og:title" content="THALYX-2D: a pixel platformer for Android">
+<meta property="og:description" content="The Shadow King put out fifteen beacons. Run with the spark right on this page; the full game has 105 levels, 15 bosses and 340 heroes. Free and offline.">
+<meta property="og:url" content="https://thalyx-studios.github.io/">
+<meta property="og:image" content="https://thalyx-studios.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png">
-<style>
-@font-face{font-family:"Thalyx Pixel";src:url(thalyx.woff2) format("woff2");font-display:swap}
-:root{color-scheme:dark;--night:#0d0b20;--panel:#171334;--gold:#f8d030;--text:#dcd8f4;--dim:#a8a4cc}
-*{box-sizing:border-box}
-body{margin:0;background:var(--night);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.px{font-family:"Thalyx Pixel",ui-monospace,monospace;font-weight:400}
-a{color:#88c0ff}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 0}
-.top b{font-size:22px;line-height:1;color:var(--gold)}
-.langs{display:flex;gap:6px}
-.langs button{font:400 14px/1 "Thalyx Pixel",ui-monospace,monospace;color:#fff;background:#2a2458;padding:10px 10px 9px;border:3px solid;border-color:#6c64d0 #100c28 #100c28 #6c64d0;cursor:pointer}
-.langs button[aria-pressed=true]{background:#d0581c;border-color:#f8a868 #7c2c04 #7c2c04 #f8a868}
-.langs button:focus-visible,.go:focus-visible,.shots a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.banner{display:block;width:100%;height:auto;border:4px solid;border-color:#8890f8 #40388c #40388c #8890f8;background:#241c58}
-.hero{padding:32px 0 8px;max-width:720px}
-h1{font-size:clamp(27px,5.4vw,42px);line-height:1.35;color:#fff;margin:0 0 14px;text-wrap:balance}
-.hero p{font-size:19px;margin:0 0 24px;max-width:34em}
-.go{display:inline-block;font-size:20px;line-height:1.3;color:#fff;text-decoration:none;background:#2c9a4c;padding:15px 22px 13px;border:4px solid;border-color:#98f0a0 #0e4420 #0e4420 #98f0a0}
-.go:hover{background:#38b45c}
-.go.soon{background:#37345a;border-color:#6c64d0 #1a1830 #1a1830 #6c64d0;color:#dcd8f4}
-h2{font-size:24px;line-height:1.4;color:var(--gold);margin:56px 0 18px;text-wrap:balance}
-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:4px solid;border-color:#8890f8 #40388c #40388c #8890f8}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:48px 0 0;padding:0;list-style:none}
-.facts li{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto 1fr;gap:4px 14px;background:var(--panel);padding:18px 18px 16px;border:3px solid;border-color:#3c3478 #0a0818 #0a0818 #3c3478}
-.facts img{width:56px;height:56px;image-rendering:pixelated;grid-row:span 2}
-.facts h3{font-size:17px;line-height:1.45;color:#fff;margin:0;text-wrap:balance}
-.facts p{margin:0;color:var(--text);font-size:16px;line-height:1.5}
-.shots{display:grid;gap:14px}
-@media(min-width:700px){.shots{grid-template-columns:1fr 1fr}}
-.shots a{display:block;line-height:0}
-.shots img{width:100%;height:auto;border:3px solid;border-color:#6c64d0 #100c28 #100c28 #6c64d0}
-footer{margin-top:64px;padding:24px 0 40px;border-top:3px solid #2a2458;color:var(--dim);font-size:15px}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:10px;font-size:17px}
-</style>
+<link rel="preload" href="thalyx.woff2" as="font" type="font/woff2" crossorigin>
+<script>function fine(){document.documentElement.style.setProperty("--dpr",window.devicePixelRatio||1)}fine()</script>
+<link rel="stylesheet" href="site.css">
+<noscript><style>.bosses .scene,.bosses .tiles button{background-image:url(bosses.webp)}.deck,.hint,.tools,.hands,.tune,.menu,.run-now{display:none}</style></noscript>
+<script src="release.js"></script>
+<script>try{var l=localStorage.getItem("lang")||(navigator.language||"en").slice(0,2);if(/^(ru|uk|es|pt)$/.test(l))location.replace(l+".html"+location.hash)}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"THALYX-2D","url":"https://thalyx-studios.github.io/","description":"The Shadow King put out fifteen beacons. Run with the spark right on this page; the full game has 105 levels, 15 bosses and 340 heroes. Free and offline.","image":"https://thalyx-studios.github.io/share.jpg","genre":["Platformer","Arcade"],"gamePlatform":"Android","operatingSystem":"Android 7.0+","applicationCategory":"GameApplication","playMode":["SinglePlayer","CoOp"],"inLanguage":["en","ru","uk","es","pt"],"author":{"@type":"Organization","name":"THALYX STUDIOS","url":"https://thalyx-studios.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
-<div class="wrap">
-<div class="top">
-<b class="px">THALYX-2D</b>
-<div class="langs px" role="group" aria-label="Language">
-<button type="button" data-l="en">EN</button><button type="button" data-l="ru">RU</button><button type="button" data-l="uk">UK</button><button type="button" data-l="es">ES</button><button type="button" data-l="pt">PT</button>
-</div>
-</div>
-<img class="banner" src="banner.jpg" width="1024" height="500" alt="THALYX-2D">
+<a class="skip" href="#trailer">Skip to content</a>
 <main>
-<div class="hero">
-<h1 class="px" data-t="h1">A big adventure in small pixels</h1>
-<p data-t="lead">The Shadow King has put out the beacons of Thalyx. Run, jump and stomp through fifteen worlds to light them again, alone or side by side with a friend.</p>
-<a class="go px" id="go" data-t="go">Coming soon to Google Play</a>
+<div class="first" id="game">
+  <canvas id="world" class="px-canvas" tabindex="0" role="img" aria-label="A live level of the game at night. The hero runs to the beacon with the spark. A tap or the space bar starts the game."></canvas>
+  <header class="top">
+    <nav class="parts" aria-label="Sections"><a href="#trailer">Trailer</a><a href="#road">Worlds</a><a href="#bosses">Bosses</a><a href="#heroes">Heroes</a><a href="#together">Co-op</a><a href="#questions">Questions</a></nav>
+    <div class="tools">
+      <button class="voice" type="button" data-on="Turn sound on" data-off="Turn sound off" aria-label="Turn sound on"><i></i></button>
+      <button class="hold" type="button" data-pause="Pause" data-go="Resume" aria-label="Pause"><i></i></button>
+    </div>
+    <nav class="langs" aria-label="Page language"><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru">RU</a><a href="uk.html" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="es.html" hreflang="es" lang="es" data-lang="es">ES</a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">PT</a></nav>
+  </header>
+  <div class="title">
+    <h1 class="logo px"><span class="sh" aria-hidden="true">THALYX-2D</span><span class="fg">THALYX-2D</span></h1>
+    <p class="lead">The Shadow King put out fifteen beacons. Light them again.</p>
+    <p class="what">A pixel platformer for Android. Free, and it works offline.</p>
+    <p class="hint" role="status"></p>
+    <div class="acts">
+      <button class="btn gold run-now" type="button">Play</button>
+      <a class="btn plain trailer" href="#trailer" data-play>Watch the trailer</a>
+      <p class="soon">Soon on Google Play</p>
+      <a class="btn cream store" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Pre-register on Google Play</span><span class="s-out">Install from Google Play</span></a>
+    </div>
+  </div>
+  <div class="deck">
+    <ol class="lamps" aria-label="Fifteen beacons: choose a world"><li><button type="button" aria-label="1. Spring Valley"></button></li><li><button type="button" aria-label="2. Summer Coast"></button></li><li><button type="button" aria-label="3. Autumn Forest"></button></li><li><button type="button" aria-label="4. Winter Peaks"></button></li><li><button type="button" aria-label="5. Hot Springs"></button></li><li><button type="button" aria-label="6. Caves and Labs"></button></li><li><button type="button" aria-label="7. Halloween Night"></button></li><li><button type="button" aria-label="8. Emerald Jungle"></button></li><li><button type="button" aria-label="9. Candy Kingdom"></button></li><li><button type="button" aria-label="10. Coral Depths"></button></li><li><button type="button" aria-label="11. Pirate Seas"></button></li><li><button type="button" aria-label="12. Clockwork City"></button></li><li><button type="button" aria-label="13. Sky Islands"></button></li><li><button type="button" aria-label="14. Moon Base"></button></li><li><button type="button" aria-label="15. Shadow Realm"></button></li></ol>
+    <div class="now">
+      <p class="now-name" style="--long:15" aria-live="polite">Spring Valley</p>
+      <p class="purse" title="Coins"><i class="coin" aria-hidden="true"></i><span class="sr">Coins: </span><output id="coins">0</output></p>
+      <p class="now-rule" data-all="All fifteen beacons are burning! In the game it takes 105 levels to get there.">Mushroom caps bounce you up, and you can run along the rainbow.</p>
+    </div>
+  </div>
 </div>
-<section id="film" hidden>
-<h2 class="px" data-t="film">Trailer</h2>
-<video id="video" controls playsinline preload="metadata" poster="poster.jpg"></video>
-</section>
-<ul class="facts">
-<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAAXNSR0IArs4c6QAAAMBJREFUKJGNkr0RgzAMRj95ASgoMgQFJWOk4I41MoJHYA3uKDIGpTtWcOEinoBUcmRF+XFnnZ70dBLBeF0znPKfciCdUwUYmNa9Strm8a0ISYiBx+VWEtu4AAC8vwIA+iMi5UDuG8SPIe/vJeZkgobauJgQADjZTQIa4qLTuqNrhtNpwNJjSBpV4C+9SlUHLEiaFDDlQLwnS0/bbPP4Wsc/M+mulWp/xI9qAEo3QF1OyoGs9fAo8mbfjpeLyL915E+tj26LIw8ppQAAAABJRU5ErkJggg==" alt=""><h3 class="px" data-t="f1">105 levels in 15 worlds</h3><p data-t="p1">Every world has a rule of its own: geysers, stones that vanish, low gravity on the moon.</p></li>
-<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAANCAYAAACZ3F9/AAAAAXNSR0IArs4c6QAAAJhJREFUKJFjYKA2EOE3+C/Cb/AflzwTTBG6picHGRieHMQux8DAwMAEUwQTgPFhAJucCL/BfyZsCnA5HdlAJmRJZAl0gC7HREgBLjG4Rnb98ygSHzIkcFuPzUZkTdg0v9jwA1Xjz4uGcEmBGS9QaGyABdkUFODxgOHFBtxOZWFgYGCQCODArQIb6GdgYGRgwB9/2MCbjxcYAWaHPaF7dhk2AAAAAElFTkSuQmCC" alt=""><h3 class="px" data-t="f2">15 bosses</h3><p data-t="p2">Each has its own arena, tricks and music, and each can be beaten without fire.</p></li>
-<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAMCAYAAABSgIzaAAAAAXNSR0IArs4c6QAAAIRJREFUKJGlUbENwCAMc1B3Fg5h5JBK3FiJQzpyCAsX0CltiIIqtZ6IY8ciAT6CNBF8HJaw9Tpp74IN+3GaCSWnaQCxSRpYxNC91iuRNLFBp2q+5PQkWpNXXOuVNn6w2Zou6+mPbwvSiwEAJwWyUXKalqTPYSL4OBiruzqL/IXg4zINAC412VIhEP0bXwAAAABJRU5ErkJggg==" alt=""><h3 class="px" data-t="f3">Co-op over Wi-Fi</h3><p data-t="p3">Two phones, two screens, one adventure. No internet needed.</p></li>
-<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAAOCAYAAAAfSC3RAAAAAXNSR0IArs4c6QAAAK9JREFUKJFjYMABRPgN/ovwG/zHJc+IS9OTgxC2jD0Dw5uPFzDUMeEykRDAMAnZNhjAZisLTDG6Aez65xl+XjREMRDGfvPxAiMLNhvQAaYLDP4zYnMeum3YnA13NyGbX2z4wWDSzwH3K4qHcWlG14SikVQbccbjiw0/GF5s+IHTIIzAgZmMDM4U/mCQCOBAsZUFWYGMPQMDAwMHRmSb9Bv8Z+hnYDhTiMVqfAkamxoAwY5ex2EW54gAAAAASUVORK5CYII=" alt=""><h3 class="px" data-t="f4">315 stars, 90 secrets</h3><p data-t="p4">Reach the end, find the hidden passage, do not lose a life.</p></li>
-<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAANCAYAAACZ3F9/AAAAAXNSR0IArs4c6QAAAK9JREFUKJFjYIACEX6D/yL8Bv8ZcACs8iL8Bv8zdvz4n7Hjx390BTA+sjwDAwMDowi/wf+QlSdQDJruzs4gKmDIwMDAwPD6w3mGzJ0/UeTXhFswsGBzVubOnwyvP5yHs7EBrBrxaYABJnQn4ALockwMDAwMRzYcwKsJWfORDQcgGt98vMD4YnkFw5uPFxgJaURWywQTIGgdkma4U8kBZGvEiA6Y5wkBDL/hSq/o4QAAQZZQotu5ZIwAAAAASUVORK5CYII=" alt=""><h3 class="px" data-t="f5">250 characters</h3><p data-t="p5">And 250 projectiles. The coins you collect in the levels unlock them.</p></li>
-<li><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA4AAAANCAYAAACZ3F9/AAAAAXNSR0IArs4c6QAAAJlJREFUKJFjYCATMKILiPAb/Mem8M3HCyhq4RyYhiVLV2C1ISY6AsUARpgmXBqwGfDm4wVGJmRNS5bsIKhxydIVDCL8Bv+Z4AJQTeiaF8hMwMqGa4yJ8UChYSDhSQEDAwMDg0FLAZyNohGbJmRwoWYCCp8JhzqCgAVdABbs6AA91FE0woIam8aY6AjMKBPhN/iPK8WQow4vAACwITqgJqlMVQAAAABJRU5ErkJggg==" alt=""><h3 class="px" data-t="f6">Made for phones</h3><p data-t="p6">Joystick or arrows; every button can be moved and resized. Gamepads work too.</p></li>
-</ul>
-<h2 class="px" data-t="shots">Pictures from the game</h2>
-<div class="shots" id="shots">
-<a href="en1.jpg"><img src="en1.jpg" width="1280" height="720" loading="lazy" alt=""></a>
-<a href="en2.jpg"><img src="en2.jpg" width="1280" height="720" loading="lazy" alt=""></a>
-<a href="en3.jpg"><img src="en3.jpg" width="1280" height="720" loading="lazy" alt=""></a>
-<a href="en4.jpg"><img src="en4.jpg" width="1280" height="720" loading="lazy" alt=""></a>
-</div>
-</main>
-<footer>
-<nav><a id="policy" href="privacy.html" data-t="policy">Privacy policy</a><a href="mailto:splavskijdanil247@gmail.com" data-t="mail">Write to us</a></nav>
-<div>THALYX STUDIOS, 2026. <span data-t="mark">Google Play is a trademark of Google LLC.</span></div>
-</footer>
-</div>
-<script>
-// КОГДА ИГРА ВЫЙДЕТ В GOOGLE PLAY: замените false на true, и кнопка «Скоро» станет ссылкой на страницу игры.
-const RELEASED = false;
 
-const STORE = "https://play.google.com/store/apps/details?id=com.thalyx2d.game";
-const T = {
-en: {h1: "A big adventure in small pixels", lead: "The Shadow King has put out the beacons of Thalyx. Run, jump and stomp through fifteen worlds to light them again, alone or side by side with a friend.",
- soon: "Coming soon to Google Play", go: "Open in Google Play", film: "Trailer", shots: "Pictures from the game", policy: "Privacy policy", mail: "Write to us", mark: "Google Play is a trademark of Google LLC.",
- f1: "105 levels in 15 worlds", p1: "Every world has a rule of its own: geysers, stones that vanish, low gravity on the moon.", f2: "15 bosses", p2: "Each has its own arena, tricks and music, and each can be beaten without fire.",
- f3: "Co-op over Wi-Fi", p3: "Two phones, two screens, one adventure. No internet needed.", f4: "315 stars, 90 secrets", p4: "Reach the end, find the hidden passage, do not lose a life.",
- f5: "250 characters", p5: "And 250 projectiles. The coins you collect in the levels unlock them.", f6: "Made for phones", p6: "Joystick or arrows; every button can be moved and resized. Gamepads work too."},
-ru: {h1: "Большое приключение в маленьких пикселях", lead: "Король теней погасил маяки Таликса. Бегите, прыгайте и побеждайте врагов в пятнадцати мирах, чтобы зажечь их снова, в одиночку или рядом с другом.",
- soon: "Скоро в Google Play", go: "Открыть в Google Play", film: "Трейлер", shots: "Кадры из игры", policy: "Политика конфиденциальности", mail: "Написать нам", mark: "Google Play является товарным знаком Google LLC.",
- f1: "105 уровней в 15 мирах", p1: "У каждого мира своё правило: гейзеры, исчезающие камни, слабое притяжение на Луне.", f2: "15 боссов", p2: "У каждого своя арена, приёмы и музыка, и каждого можно победить без огня.",
- f3: "Вдвоём по Wi-Fi", p3: "Два телефона, два экрана, одно приключение. Интернет не нужен.", f4: "315 звёзд, 90 тайников", p4: "Дойдите до конца, найдите тайный ход, не потеряйте ни одной жизни.",
- f5: "250 персонажей", p5: "И 250 снарядов. Их открывают монеты, собранные в уровнях.", f6: "Сделано для телефона", p6: "Джойстик или стрелки, любую кнопку можно передвинуть и изменить. Геймпады тоже работают."},
-uk: {h1: "Велика пригода в маленьких пікселях", lead: "Король тіней погасив маяки Таліксу. Біжіть, стрибайте й перемагайте ворогів у п'ятнадцяти світах, щоб запалити їх знову, наодинці або поруч із другом.",
- soon: "Незабаром у Google Play", go: "Відкрити в Google Play", film: "Трейлер", shots: "Кадри з гри", policy: "Політика конфіденційності", mail: "Написати нам", mark: "Google Play є товарним знаком Google LLC.",
- f1: "105 рівнів у 15 світах", p1: "У кожного світу своє правило: гейзери, зникаюче каміння, слабке тяжіння на Місяці.", f2: "15 босів", p2: "У кожного своя арена, прийоми й музика, і кожного можна перемогти без вогню.",
- f3: "Удвох через Wi-Fi", p3: "Два телефони, два екрани, одна пригода. Інтернет не потрібен.", f4: "315 зірок, 90 схованок", p4: "Дійдіть до кінця, знайдіть таємний хід, не втратьте жодного життя.",
- f5: "250 персонажів", p5: "І 250 снарядів. Їх відкривають монети, зібрані в рівнях.", f6: "Зроблено для телефона", p6: "Джойстик або стрілки, будь-яку кнопку можна пересунути й змінити. Геймпади теж працюють."},
-es: {h1: "Una gran aventura en píxeles pequeños", lead: "El Rey de las Sombras ha apagado los faros de Thalyx. Corre, salta y pisa enemigos en quince mundos para encenderlos de nuevo, a solas o junto a un amigo.",
- soon: "Muy pronto en Google Play", go: "Abrir en Google Play", film: "Tráiler", shots: "Imágenes del juego", policy: "Política de privacidad", mail: "Escríbenos", mark: "Google Play es una marca de Google LLC.",
- f1: "105 niveles en 15 mundos", p1: "Cada mundo tiene su propia regla: géiseres, piedras que desaparecen, poca gravedad en la Luna.", f2: "15 jefes", p2: "Cada uno tiene su escenario, sus trucos y su música, y a todos se les vence sin fuego.",
- f3: "Cooperativo por Wi-Fi", p3: "Dos teléfonos, dos pantallas, una aventura. Sin internet.", f4: "315 estrellas, 90 secretos", p4: "Llega al final, encuentra el pasadizo secreto, no pierdas ni una vida.",
- f5: "250 personajes", p5: "Y 250 proyectiles. Se desbloquean con las monedas de los niveles.", f6: "Hecho para el teléfono", p6: "Joystick o flechas; cada botón se mueve y cambia de tamaño. También con mando."},
-pt: {h1: "Uma grande aventura em pixels pequenos", lead: "O Rei das Sombras apagou os faróis de Thalyx. Corra, pule e pise nos inimigos em quinze mundos para acendê-los de novo, sozinho ou ao lado de um amigo.",
- soon: "Em breve no Google Play", go: "Abrir no Google Play", film: "Trailer", shots: "Imagens do jogo", policy: "Política de Privacidade", mail: "Fale conosco", mark: "Google Play é uma marca da Google LLC.",
- f1: "105 fases em 15 mundos", p1: "Cada mundo tem a sua regra: gêiseres, pedras que somem, pouca gravidade na Lua.", f2: "15 chefes", p2: "Cada um tem a sua arena, os seus truques e a sua música, e todos podem ser vencidos sem fogo.",
- f3: "Cooperativo por Wi-Fi", p3: "Dois celulares, duas telas, uma aventura. Sem internet.", f4: "315 estrelas, 90 segredos", p4: "Chegue ao fim, encontre a passagem secreta, não perca nenhuma vida.",
- f5: "250 personagens", p5: "E 250 projéteis. As moedas das fases desbloqueiam todos eles.", f6: "Feito para o celular", p6: "Joystick ou setas; cada botão pode ser movido e redimensionado. Também com controle."}
-};
-const video = document.getElementById("video"), film = document.getElementById("film"), go = document.getElementById("go");
-video.addEventListener("loadedmetadata", () => { film.hidden = false; });
-function show(l) {
-  const t = T[l];
-  document.documentElement.lang = l;
-  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t[e.dataset.t]; });
-  document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
-  if (RELEASED) go.href = STORE + "&hl=" + l; else { go.textContent = t.soon; go.classList.add("soon"); }
-  document.getElementById("policy").href = "privacy.html#" + l;
-  document.querySelectorAll("#shots a").forEach((a, i) => { a.href = a.firstElementChild.src = l + (i + 1) + ".jpg"; });
-  const clip = "trailer_" + (l === "ru" ? "ru" : "en") + ".mp4";
-  if (!video.src.endsWith(clip)) video.src = clip;
-}
-document.querySelectorAll("[data-l]").forEach(b => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.l); show(b.dataset.l); }));
-const asked = location.hash.slice(1), own = (navigator.language || "en").slice(0, 2);
-show(T[asked] ? asked : T[own] ? own : "en");
-</script>
+<section class="film" id="trailer">
+  <div class="wrap">
+    <h2 class="px"><span class="sh" aria-hidden="true">Trailer</span><span class="fg">Trailer</span></h2>
+    <p>Fifty seconds, filmed in the game itself.</p>
+    <div class="screen"><video src="trailer_en.mp4" data-poster="poster.jpg" preload="none" playsinline width="1920" height="1080"></video><button class="play" type="button" aria-label="Play the trailer"><i></i></button></div>
+  </div>
+</section>
+
+<section class="road" id="road">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">The road of lights</span><span class="fg">The road of lights</span></h2>
+    <div class="copy"><p>Fifteen beacons shone over Thalyx, one in every world, and their lights made one road. Then a violet eye opened over the last of them, and the lights went out one after another. Den and Nadin, keepers of the first beacon, saved its spark just in time. Now they carry it from world to world.</p><p>Every world has six stages and a boss level. Every level has two roads: the low one is easier, the high one is richer.</p></div>
+  </div>
+  <canvas id="map" class="px-canvas" role="img" aria-label="Map of the fifteen worlds and their beacons"></canvas>
+  <div class="stops-box">
+    <ol class="stops" tabindex="-1"><li class="on"><h3>Spring Valley</h3><p>Mushroom caps bounce you up, and you can run along the rainbow.</p><a class="link" href="#game">Play this world</a></li><li><h3>Summer Coast</h3><p>Sand crumbles and pulls you in, and fish leap out of the sea.</p><a class="link" href="#game">Play this world</a></li><li><h3>Autumn Forest</h3><p>Treetops crumble under your feet, and a charging boar breaks walls.</p><a class="link" href="#game">Play this world</a></li><li><h3>Winter Peaks</h3><p>The ice is slippery. The northern lights hold you like a bridge.</p><a class="link" href="#game">Play this world</a></li><li><h3>Hot Springs</h3><p>Geysers fire in turn. Stand on one in time and it lifts you.</p><a class="link" href="#game">Play this world</a></li><li><h3>Caves and Labs</h3><p>It is dark here. Lamps, crystals and the hero himself give light.</p><a class="link" href="#game">Play this world</a></li><li><h3>Halloween Night</h3><p>Some stones are there only while you look at them.</p><a class="link" href="#game">Play this world</a></li><li><h3>Emerald Jungle</h3><p>Rope bridges sag, and pendulums swing over the gap.</p><a class="link" href="#game">Play this world</a></li><li><h3>Candy Kingdom</h3><p>Caramel sticks to your feet, and conveyor belts carry you along.</p><a class="link" href="#game">Play this world</a></li><li><h3>Coral Depths</h3><p>Columns of bubbles lift you up.</p><a class="link" href="#game">Play this world</a></li><li><h3>Pirate Seas</h3><p>Cannons, swings and a barrel that breaks through walls.</p><a class="link" href="#game">Play this world</a></li><li><h3>Clockwork City</h3><p>Blocks come and go to the beat of a clock.</p><a class="link" href="#game">Play this world</a></li><li><h3>Sky Islands</h3><p>The wind pushes you sideways, and rainbows join the islands.</p><a class="link" href="#game">Play this world</a></li><li><h3>Moon Base</h3><p>Gravity is low, and every jump goes much higher.</p><a class="link" href="#game">Play this world</a></li><li><h3>Shadow Realm</h3><p>You will need everything the other worlds have taught you.</p><a class="link" href="#game">Play this world</a></li></ol>
+    <button class="step prev" type="button" aria-label="Previous world"><i></i></button><button class="step next" type="button" aria-label="Next world"><i></i></button>
+  </div>
+</section>
+
+<section class="bosses" id="bosses">
+  <div class="wrap">
+    <div class="b-head"><h2 class="px"><span class="sh" aria-hidden="true">15 bosses</span><span class="fg">15 bosses</span></h2><p>Each has an arena, music and a weak spot of its own. Choose a boss to learn how to beat it.</p></div>
+    <figure class="b-stage"><div class="scene" id="scene" style="background-position:100% 100%"><video id="fight" muted loop playsinline preload="none" width="864" height="528" aria-hidden="true" tabindex="-1"></video></div><figcaption aria-live="polite"><strong id="bname">Shadow King</strong> <span id="bhint">Light all three crystal lamps.</span></figcaption></figure>
+    <div class="b-list"><ul class="tiles"><li><button type="button" aria-pressed="false" style="--x:0.272%;--y:6.383%;--cx:0;--cy:0;--fx:66;--fy:112"><span class="sr"><span class="n">Bumblebee Queen</span>. <span class="h">Jump on her flower while she drinks.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:42.799%;--y:6.383%;--cx:288;--cy:0;--fx:379;--fy:132"><span class="sr"><span class="n">Lighthouse Crab</span>. <span class="h">Hide from the surf on the rocks.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:92.935%;--y:5.585%;--cx:576;--cy:0;--fx:748;--fy:106"><span class="sr"><span class="n">Scarecrow Reaper</span>. <span class="h">Let the sickle cut its own pole.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:4.348%;--y:29.787%;--cx:0;--cy:176;--fx:96;--fy:306"><span class="sr"><span class="n">Snowman Giant</span>. <span class="h">Make him crash into the wall.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:39.130%;--y:26.596%;--cx:288;--cy:176;--fx:348;--fy:264"><span class="sr"><span class="n">Onsen Kappa</span>. <span class="h">Lure him onto a geyser.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:89.402%;--y:27.660%;--cx:576;--cy:176;--fx:722;--fy:272"><span class="sr"><span class="n">Robo-Golem</span>. <span class="h">Lure it under the electro-blocks.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:5.978%;--y:49.202%;--cx:0;--cy:352;--fx:108;--fy:434"><span class="sr"><span class="n">Inferno Dragon</span>. <span class="h">Feed it a cooled rock.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:53.261%;--y:53.191%;--cx:288;--cy:352;--fx:456;--fy:482"><span class="sr"><span class="n">Jade Chameleon</span>. <span class="h">Bump a gold block and drop the fruit.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:94.565%;--y:52.394%;--cx:576;--cy:352;--fx:760;--fy:458"><span class="sr"><span class="n">Bonbon Baron</span>. <span class="h">Bounce off a gumball onto his dome.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:7.065%;--y:76.596%;--cx:0;--cy:528;--fx:116;--fy:660"><span class="sr"><span class="n">Kraken</span>. <span class="h">Lure a tentacle into an open clam.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:60.870%;--y:76.596%;--cx:288;--cy:528;--fx:524;--fy:658"><span class="sr"><span class="n">Ghost Captain</span>. <span class="h">Stomp a keg and kick it into the cannon.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:89.130%;--y:75.532%;--cx:576;--cy:528;--fx:720;--fy:632"><span class="sr"><span class="n">Clockwork Cuckoo</span>. <span class="h">Ride the minute hand up to the cuckoo.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:0.000%;--y:100.000%;--cx:0;--cy:704;--fx:50;--fy:828"><span class="sr"><span class="n">Thunderbird</span>. <span class="h">Fight the wind and jump on its head.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:56.250%;--y:98.670%;--cx:288;--cy:704;--fx:478;--fy:806"><span class="sr"><span class="n">UFO Overlord</span>. <span class="h">Switch off both pylons at once.</span></span></button></li><li><button type="button" aria-pressed="true" style="--x:90.353%;--y:100.000%;--cx:576;--cy:704;--fx:729;--fy:836"><span class="sr"><span class="n">Shadow King</span>. <span class="h">Light all three crystal lamps.</span></span></button></li></ul><p class="small">Fireballs are optional: every one of them can be beaten without.</p></div>
+  </div>
+</section>
+
+<section class="heroes" id="heroes">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">340 heroes</span><span class="fg">340 heroes</span></h2>
+    <div class="copy"><p>A knight, a robot, a witch, an astronaut, a banana. Two hundred and fifty heroes are unlocked with the coins you collect in the levels. Ninety more, the legendary ones, are sold in collections, but you can finish the game without them.</p><p>You pick the projectile separately, and each has its own animation and trail.</p></div>
+  </div>
+  <div class="wrap menu" id="menu" role="group" aria-label="Choose a hero" data-first="Yours from the start" data-coins="Unlocked with coins" data-set="Collection: *">
+    <div class="card">
+      <canvas id="chosen" class="px-canvas" aria-hidden="true"></canvas>
+      <p class="who" aria-live="polite"><strong id="hname">DEN</strong><span id="hkind">Yours from the start</span><span id="hset"></span></p>
+      <div class="pick-acts"><button class="btn gold" type="button" id="use">Play as this hero</button><button class="btn plain" type="button" id="dice">Random hero</button></div>
+    </div>
+    <div class="cast">
+      <div class="sift">
+        <fieldset class="seg"><legend class="sr">Show</legend><label><input type="radio" name="kind" value="all" checked><span>All <b>340</b></span></label><label><input type="radio" name="kind" value="coins"><span>For coins <b>250</b></span></label><label><input type="radio" name="kind" value="sets"><span>Collections <b>90</b></span></label></fieldset>
+        <div class="seek"><input type="search" id="seek" placeholder="Find by name" aria-label="Find by name" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="24"></div>
+      </div>
+      <div class="hall"><div class="leaves" id="leaves"></div><p class="nobody" id="nobody" hidden>Nobody found. Try another name.</p></div>
+      <div class="pager" id="pager"><button class="flip" type="button" aria-label="Previous page"><i></i></button><input type="range" id="leaf" min="1" max="10" step="1" value="1" aria-label="Page"><span id="folio" aria-hidden="true">1 / 10</span><button class="flip on" type="button" aria-label="Next page"><i></i></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="together" id="together">
+  <div class="wrap">
+    <div class="t-copy"><h2 class="px"><span class="sh" aria-hidden="true">Together</span><span class="fg">Together</span></h2><p>Two phones, two screens, one adventure. Create a room, your friend finds it, and off you run. No internet needed: the same <span class="nb">Wi-Fi</span> network or a hotspot on one of the phones is enough.</p><p>Power-ups, coins and lives are shared. Only one phone? Take turns: whoever loses a life passes it on.</p></div>
+    <div class="phones" role="img" aria-label="Two phones show the same level: one follows Den, the other follows Nadin"><div class="phone a"><canvas id="phoneA"></canvas></div><div class="phone b"><canvas id="phoneB"></canvas></div></div>
+  </div>
+</section>
+
+<section class="comfort" id="comfort">
+  <div class="wrap">
+    <div class="c-head"><h2 class="px"><span class="sh" aria-hidden="true">Made for phones</span><span class="fg">Made for phones</span></h2><p>Buttons for your fingers: joystick or arrows, any place, any size. Try it right here.</p></div>
+    <div class="hands">
+      <div class="phone" id="mine" data-stick="Joystick" data-jump="Jump" data-run="Run" data-pause="Pause"><canvas id="phoneC" role="img" aria-label="A phone with a level of the game. Its buttons can be pressed and dragged."></canvas></div>
+      <p class="carry">Press the jump button or drag any button to another place. <button class="link" type="button" id="tidy">Reset</button></p>
+      <div class="knobs">
+        <fieldset class="seg"><legend>Controls</legend><label><input type="radio" name="ctype" value="stick" checked><span>Joystick</span></label><label><input type="radio" name="ctype" value="arrows"><span>Arrows</span></label></fieldset>
+        <label class="size"><span>Button size,</span> <span id="bigNow">130</span> %<input id="big" type="range" min="80" max="200" step="5" value="130"></label>
+        <fieldset class="seg"><legend>Game speed, %</legend><label><input type="radio" name="speed" value="100" checked><span>100</span></label><label><input type="radio" name="speed" value="85"><span>85</span></label><label><input type="radio" name="speed" value="70"><span>70</span></label></fieldset>
+      </div>
+    </div>
+    <dl>
+      <div><dt>New music in every level</dt><dd>Chiptune and the sounds of each world: birds, surf, wind, dripping caves. With the sound on, this page plays them on the synthesizer of the game. <button class="link tune" type="button" data-on="Turn the music on" data-off="Turn the music off">Turn the music on</button></dd></div>
+      <div><dt>Plenty to find</dt><dd class="finds"><span><i class="f1"></i>315 stars</span><span><i class="f2"></i>90 secret passages</span><span><i class="f3"></i>600 medals</span></dd></div>
+      <div><dt>Your own difficulty</dt><dd>Three speeds, and three, five or nine lives. Gamepads and keyboards work too.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">Questions</span><span class="fg">Questions</span></h2>
+    <div class="qa"><details class="q-soon"><summary>When does the game come out?</summary><p>It is being prepared for release on Google Play. As soon as it is there, an Install button will appear on this page.</p></details><details><summary>How much does it cost?</summary><p>Nothing. All 105 levels can be played for free. The in-game shop has optional purchases: collections of heroes and packs of diamonds.</p></details><details><summary>Are there ads?</summary><p>Only if you ask for one: watch a short video when you want to unlock a skin for free. Ads never start by themselves.</p></details><details><summary>Do I need the internet?</summary><p>No, neither for the levels nor for playing together. You need it only for ad videos, purchases and promo codes.</p></details><details><summary>Which devices does it run on?</summary><p>Phones and tablets with Android 7.0 or newer.</p></details><details><summary>Which languages?</summary><p>English, Spanish, Portuguese, Russian and Ukrainian.</p></details><details><summary>Can I move my progress to another phone?</summary><p>Yes. Copy the progress code in the settings and paste it on the new phone. Google Play brings back the collections you bought.</p></details><details><summary>What data does the game collect?</summary><p>None: it has no accounts and no analytics. Ad videos come from Google AdMob, and the <a href="privacy.html#en">privacy policy</a> explains what is sent when you watch one.</p></details><details><summary>Found a mistake or have an idea?</summary><p>Write to <a href="mailto:splavskijdanil247@gmail.com">splavskijdanil247@gmail.com</a>.</p></details></div>
+  </div>
+</section>
+
+<section class="dawn" id="dawn">
+  <canvas id="hill" class="px-canvas" role="img" aria-label="Night on the hill of the first beacon: it burns, Den and Nadin stand beside it, and fourteen dark beacons wait on the mountains"></canvas>
+  <div class="wrap">
+    <h2 class="px"><span class="sh" aria-hidden="true">The first beacon is already burning</span><span class="fg">The first beacon is already burning</span></h2>
+    <p>Fourteen to go.</p>
+    <div class="acts">
+      <p class="soon">Soon on Google Play</p>
+      <a class="btn gold store" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Pre-register on Google Play</span><span class="s-out">Install from Google Play</span></a>
+      <button class="btn gold run-now" type="button">Play</button>
+      <a class="btn plain" href="#game">Back to the top</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="studio">THALYX STUDIOS</p>
+    <p><a href="privacy.html#en">Privacy policy</a> <a href="mailto:splavskijdanil247@gmail.com">splavskijdanil247@gmail.com</a></p>
+    <p class="langs"><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="uk.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="es.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">Português</a></p>
+    <p class="marks">Google Play and Android are trademarks of Google LLC.</p>
+  </div>
+</footer>
+<button class="voice ear" type="button" data-on="Turn sound on" data-off="Turn sound off" aria-label="Turn sound on"><i></i></button>
+<a class="btn gold store float" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Pre-register on Google Play</span><span class="s-out">Install from Google Play</span></a>
+<script type="application/json" id="words">{"best":"Best: *","chase":"* to your record","chase_duel":"* to your friend","record":"New record!","duel":"Your friend scored * points. Can you beat that?","duel_won":"You beat your friend!","duel_lost":"* points short of your friend","jump_touch":"Tap to jump. Hold to jump higher.","jump_mouse":"Click or press Space to jump. Hold to jump higher.","flash_touch":"Tap again in the air: the spark flashes.","flash_mouse":"Press again in the air: the spark flashes.","fuel":"The spark is burning down. Collect coins, they feed it.","foe":"An arrow over the boss? Jump on it!","shade":"A flash puts a shadow out. So does a jump from above.","world":"World *","lap":"Round *","lit":"The beacon is lit!","berry":"Shield","gem":"Fire","orb":"Star","life":"The spark burns up again","spark":"Spark","points":"Points","pause":"Paused","resume":"Resume","restart":"Start over","leave":"Leave the game","over":"The spark went out","won":"Daybreak!","won_p":"The Shadow King is beaten, and all fifteen beacons are burning.","on":"Run on","near":"The beacon was only * m away","near_boss":"The boss had left","lights":"Beacons","coins":"Coins","bosses":"Bosses","again":"Play again","relight":"Relight the spark","bank":"* saved up","share":"Challenge a friend","copied":"Link copied","share_text":"I scored * points in THALYX-2D. Can you beat me?","heroes":"Who carries the spark?","medal":"New medal","medals":"Medals","full":"The full game has 105 levels, 340 heroes and an adventure for two.","list":[["First light","Light a beacon."],["Flash","Put out a shadow with a flash."],["Bouncer","Jump on three enemies in a row without touching the ground."],["Not a scratch","Get through three worlds without a hit."],["Victor","Beat a boss."],["Full speed","Raise the multiplier to ×5."],["By a hair","Light a beacon when the spark is almost out."],["Piggy bank","Collect 300 coins in one run."],["Seven lights","Light seven beacons in one run."],["Dragon tamer","Beat the Inferno Dragon."],["Star in hand","Catch a star."],["Daybreak","Light all fifteen beacons."]]}</script>
+<script src="data.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt" data-game="soon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THALYX-2D: plataforma em pixel art para Android</title>
+<meta name="description" content="O Rei das Sombras apagou quinze faróis. Corra com a centelha aqui mesmo na página; o jogo completo tem 105 fases, 15 chefes e 340 heróis. Grátis.">
+<meta name="theme-color" content="#070618">
+<link rel="canonical" href="https://thalyx-studios.github.io/pt.html">
+<link rel="alternate" hreflang="en" href="https://thalyx-studios.github.io/">
+<link rel="alternate" hreflang="ru" href="https://thalyx-studios.github.io/ru.html">
+<link rel="alternate" hreflang="uk" href="https://thalyx-studios.github.io/uk.html">
+<link rel="alternate" hreflang="es" href="https://thalyx-studios.github.io/es.html">
+<link rel="alternate" hreflang="pt" href="https://thalyx-studios.github.io/pt.html">
+<link rel="alternate" hreflang="x-default" href="https://thalyx-studios.github.io/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THALYX-2D">
+<meta property="og:title" content="THALYX-2D: plataforma em pixel art para Android">
+<meta property="og:description" content="O Rei das Sombras apagou quinze faróis. Corra com a centelha aqui mesmo na página; o jogo completo tem 105 fases, 15 chefes e 340 heróis. Grátis.">
+<meta property="og:url" content="https://thalyx-studios.github.io/pt.html">
+<meta property="og:image" content="https://thalyx-studios.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="thalyx.woff2" as="font" type="font/woff2" crossorigin>
+<script>function fine(){document.documentElement.style.setProperty("--dpr",window.devicePixelRatio||1)}fine()</script>
+<link rel="stylesheet" href="site.css">
+<noscript><style>.bosses .scene,.bosses .tiles button{background-image:url(bosses.webp)}.deck,.hint,.tools,.hands,.tune,.menu,.run-now{display:none}</style></noscript>
+<script src="release.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"THALYX-2D","url":"https://thalyx-studios.github.io/pt.html","description":"O Rei das Sombras apagou quinze faróis. Corra com a centelha aqui mesmo na página; o jogo completo tem 105 fases, 15 chefes e 340 heróis. Grátis.","image":"https://thalyx-studios.github.io/share.jpg","genre":["Platformer","Arcade"],"gamePlatform":"Android","operatingSystem":"Android 7.0+","applicationCategory":"GameApplication","playMode":["SinglePlayer","CoOp"],"inLanguage":["en","ru","uk","es","pt"],"author":{"@type":"Organization","name":"THALYX STUDIOS","url":"https://thalyx-studios.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#trailer">Ir para o conteúdo</a>
+<main>
+<div class="first" id="game">
+  <canvas id="world" class="px-canvas" tabindex="0" role="img" aria-label="Uma fase real do jogo, à noite. O herói corre sozinho até o farol com a centelha. Um toque ou a barra de espaço começa a partida."></canvas>
+  <header class="top">
+    <nav class="parts" aria-label="Seções"><a href="#trailer">Trailer</a><a href="#road">Mundos</a><a href="#bosses">Chefes</a><a href="#heroes">Heróis</a><a href="#together">Em dupla</a><a href="#questions">Perguntas</a></nav>
+    <div class="tools">
+      <button class="voice" type="button" data-on="Ligar o som" data-off="Desligar o som" aria-label="Ligar o som"><i></i></button>
+      <button class="hold" type="button" data-pause="Pausar" data-go="Continuar" aria-label="Pausar"><i></i></button>
+    </div>
+    <nav class="langs" aria-label="Idioma da página"><a href="index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru">RU</a><a href="uk.html" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="es.html" hreflang="es" lang="es" data-lang="es">ES</a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt" aria-current="page">PT</a></nav>
+  </header>
+  <div class="title">
+    <h1 class="logo px"><span class="sh" aria-hidden="true">THALYX-2D</span><span class="fg">THALYX-2D</span></h1>
+    <p class="lead">O Rei das Sombras apagou quinze faróis. Acenda-os de novo.</p>
+    <p class="what">Um jogo de plataforma em pixel art para Android. Grátis e sem internet.</p>
+    <p class="hint" role="status"></p>
+    <div class="acts">
+      <button class="btn gold run-now" type="button">Jogar</button>
+      <a class="btn plain trailer" href="#trailer" data-play>Ver o trailer</a>
+      <p class="soon">Em breve no Google Play</p>
+      <a class="btn cream store" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Pré-registro no Google Play</span><span class="s-out">Instalar pelo Google Play</span></a>
+    </div>
+  </div>
+  <div class="deck">
+    <ol class="lamps" aria-label="Quinze faróis: escolha um mundo"><li><button type="button" aria-label="1. Vale da Primavera"></button></li><li><button type="button" aria-label="2. Costa de Verão"></button></li><li><button type="button" aria-label="3. Floresta de Outono"></button></li><li><button type="button" aria-label="4. Picos de Inverno"></button></li><li><button type="button" aria-label="5. Fontes Termais"></button></li><li><button type="button" aria-label="6. Cavernas e Laboratórios"></button></li><li><button type="button" aria-label="7. Noite de Halloween"></button></li><li><button type="button" aria-label="8. Selva Esmeralda"></button></li><li><button type="button" aria-label="9. Reino dos Doces"></button></li><li><button type="button" aria-label="10. Abismo de Coral"></button></li><li><button type="button" aria-label="11. Mares Piratas"></button></li><li><button type="button" aria-label="12. Cidade Mecânica"></button></li><li><button type="button" aria-label="13. Ilhas do Céu"></button></li><li><button type="button" aria-label="14. Base Lunar"></button></li><li><button type="button" aria-label="15. Reino das Sombras"></button></li></ol>
+    <div class="now">
+      <p class="now-name" style="--long:23" aria-live="polite">Vale da Primavera</p>
+      <p class="purse" title="Moedas"><i class="coin" aria-hidden="true"></i><span class="sr">Moedas: </span><output id="coins">0</output></p>
+      <p class="now-rule" data-all="Os quinze faróis estão acesos! No jogo, são 105 fases até lá.">Os chapéus dos cogumelos jogam você para cima, e dá para correr pelo arco-íris.</p>
+    </div>
+  </div>
+</div>
+
+<section class="film" id="trailer">
+  <div class="wrap">
+    <h2 class="px"><span class="sh" aria-hidden="true">Trailer</span><span class="fg">Trailer</span></h2>
+    <p>Cinquenta segundos gravados dentro do jogo.</p>
+    <div class="screen"><video src="trailer_en.mp4" data-poster="poster.jpg" preload="none" playsinline width="1920" height="1080"></video><button class="play" type="button" aria-label="Reproduzir o trailer"><i></i></button></div>
+  </div>
+</section>
+
+<section class="road" id="road">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">A estrada de luzes</span><span class="fg">A estrada de luzes</span></h2>
+    <div class="copy"><p>Quinze faróis brilhavam sobre Thalyx, um em cada mundo, e as suas luzes formavam uma só estrada. Então um olho violeta se abriu sobre o último, e as luzes se apagaram uma a uma. Den e Nadin, guardiões do primeiro farol, salvaram a centelha a tempo. Agora eles a levam de mundo em mundo.</p><p>Cada mundo tem seis fases e uma fase de chefe. Em cada fase há dois caminhos: o de baixo é mais fácil, o de cima é mais rico.</p></div>
+  </div>
+  <canvas id="map" class="px-canvas" role="img" aria-label="Mapa dos quinze mundos e dos seus faróis"></canvas>
+  <div class="stops-box">
+    <ol class="stops" tabindex="-1"><li class="on"><h3>Vale da Primavera</h3><p>Os chapéus dos cogumelos jogam você para cima, e dá para correr pelo arco-íris.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Costa de Verão</h3><p>A areia desmorona e puxa você, e peixes saltam do mar.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Floresta de Outono</h3><p>As copas se desfazem sob os pés, e o javali derruba paredes.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Picos de Inverno</h3><p>O gelo escorrega. A aurora boreal segura você como uma ponte.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Fontes Termais</h3><p>Os gêiseres jorram um de cada vez. Suba na hora certa e eles levantam você.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Cavernas e Laboratórios</h3><p>Está escuro. A luz vem das lâmpadas, dos cristais e do próprio herói.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Noite de Halloween</h3><p>Algumas pedras só existem enquanto você olha para elas.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Selva Esmeralda</h3><p>As pontes de corda cedem, e pêndulos balançam sobre o abismo.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Reino dos Doces</h3><p>O caramelo gruda nos pés, e as esteiras levam você.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Abismo de Coral</h3><p>Colunas de bolhas levam você para cima.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Mares Piratas</h3><p>Canhões, balanços e um barril que atravessa paredes.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Cidade Mecânica</h3><p>Os blocos aparecem e somem no ritmo de um relógio.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Ilhas do Céu</h3><p>O vento empurra para o lado, e os arco-íris ligam as ilhas.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Base Lunar</h3><p>A gravidade é fraca, e cada pulo vai muito mais alto.</p><a class="link" href="#game">Jogar neste mundo</a></li><li><h3>Reino das Sombras</h3><p>Você vai precisar de tudo o que os outros mundos ensinaram.</p><a class="link" href="#game">Jogar neste mundo</a></li></ol>
+    <button class="step prev" type="button" aria-label="Mundo anterior"><i></i></button><button class="step next" type="button" aria-label="Próximo mundo"><i></i></button>
+  </div>
+</section>
+
+<section class="bosses" id="bosses">
+  <div class="wrap">
+    <div class="b-head"><h2 class="px"><span class="sh" aria-hidden="true">15 chefes</span><span class="fg">15 chefes</span></h2><p>Cada um tem a sua arena, a sua música e o seu ponto fraco. Escolha um chefe e descubra como vencê-lo.</p></div>
+    <figure class="b-stage"><div class="scene" id="scene" style="background-position:100% 100%"><video id="fight" muted loop playsinline preload="none" width="864" height="528" aria-hidden="true" tabindex="-1"></video></div><figcaption aria-live="polite"><strong id="bname">Rei das Sombras</strong> <span id="bhint">Acenda as três lâmpadas de cristal.</span></figcaption></figure>
+    <div class="b-list"><ul class="tiles"><li><button type="button" aria-pressed="false" style="--x:0.272%;--y:6.383%;--cx:0;--cy:0;--fx:66;--fy:112"><span class="sr"><span class="n">Rainha Mamangava</span>. <span class="h">Pule na flor enquanto ela bebe.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:42.799%;--y:6.383%;--cx:288;--cy:0;--fx:379;--fy:132"><span class="sr"><span class="n">Caranguejo Farol</span>. <span class="h">Fuja das ondas nas pedras.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:92.935%;--y:5.585%;--cx:576;--cy:0;--fx:748;--fy:106"><span class="sr"><span class="n">Espantalho Ceifador</span>. <span class="h">Faça a foice cortar o próprio poste.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:4.348%;--y:29.787%;--cx:0;--cy:176;--fx:96;--fy:306"><span class="sr"><span class="n">Gigante de Neve</span>. <span class="h">Faça-o bater na parede.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:39.130%;--y:26.596%;--cx:288;--cy:176;--fx:348;--fy:264"><span class="sr"><span class="n">Kappa do Onsen</span>. <span class="h">Atraia-o para um gêiser.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:89.402%;--y:27.660%;--cx:576;--cy:176;--fx:722;--fy:272"><span class="sr"><span class="n">Robo-Golem</span>. <span class="h">Atraia-o para baixo dos eletroblocos.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:5.978%;--y:49.202%;--cx:0;--cy:352;--fx:108;--fy:434"><span class="sr"><span class="n">Dragão Infernal</span>. <span class="h">Dê a ele uma pedra já fria.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:53.261%;--y:53.191%;--cx:288;--cy:352;--fx:456;--fy:482"><span class="sr"><span class="n">Camaleão de Jade</span>. <span class="h">Bata no bloco de ouro para a fruta cair.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:94.565%;--y:52.394%;--cx:576;--cy:352;--fx:760;--fy:458"><span class="sr"><span class="n">Barão Bombom</span>. <span class="h">Quique no chiclete até a cúpula dele.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:7.065%;--y:76.596%;--cx:0;--cy:528;--fx:116;--fy:660"><span class="sr"><span class="n">Kraken</span>. <span class="h">Atraia um tentáculo para a concha aberta.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:60.870%;--y:76.596%;--cx:288;--cy:528;--fx:524;--fy:658"><span class="sr"><span class="n">Capitão Fantasma</span>. <span class="h">Pise no barril e chute-o para dentro do canhão.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:89.130%;--y:75.532%;--cx:576;--cy:528;--fx:720;--fy:632"><span class="sr"><span class="n">Cuco Mecânico</span>. <span class="h">Suba no ponteiro dos minutos até o cuco.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:0.000%;--y:100.000%;--cx:0;--cy:704;--fx:50;--fy:828"><span class="sr"><span class="n">Pássaro-Trovão</span>. <span class="h">Ande contra o vento e pule na cabeça dele.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:56.250%;--y:98.670%;--cx:288;--cy:704;--fx:478;--fy:806"><span class="sr"><span class="n">Senhor dos Óvnis</span>. <span class="h">Desligue os dois pilares juntos.</span></span></button></li><li><button type="button" aria-pressed="true" style="--x:90.353%;--y:100.000%;--cx:576;--cy:704;--fx:729;--fy:836"><span class="sr"><span class="n">Rei das Sombras</span>. <span class="h">Acenda as três lâmpadas de cristal.</span></span></button></li></ul><p class="small">Bolas de fogo são opcionais: todos podem ser vencidos sem elas.</p></div>
+  </div>
+</section>
+
+<section class="heroes" id="heroes">
+  <div class="wrap two">
+    <h2 class="px taller"><span class="sh" aria-hidden="true">340 heróis</span><span class="fg">340 heróis</span></h2>
+    <div class="copy"><p>Um cavaleiro, um robô, uma bruxa, um astronauta, uma banana. Duzentos e cinquenta heróis são liberados com as moedas que você junta nas fases. Outros noventa, os lendários, são vendidos em coleções, mas dá para terminar o jogo sem eles.</p><p>O projétil é escolhido à parte, e cada um tem a sua animação e o seu rastro.</p></div>
+  </div>
+  <div class="wrap menu" id="menu" role="group" aria-label="Escolha do herói" data-first="Disponível desde o início" data-coins="Liberado com moedas" data-set="Coleção “*”">
+    <div class="card">
+      <canvas id="chosen" class="px-canvas" aria-hidden="true"></canvas>
+      <p class="who" aria-live="polite"><strong id="hname">DEN</strong><span id="hkind">Disponível desde o início</span><span id="hset"></span></p>
+      <div class="pick-acts"><button class="btn gold" type="button" id="use">Jogar com este herói</button><button class="btn plain" type="button" id="dice">Herói aleatório</button></div>
+    </div>
+    <div class="cast">
+      <div class="sift">
+        <fieldset class="seg"><legend class="sr">Mostrar</legend><label><input type="radio" name="kind" value="all" checked><span>Todos <b>340</b></span></label><label><input type="radio" name="kind" value="coins"><span>Por moedas <b>250</b></span></label><label><input type="radio" name="kind" value="sets"><span>Coleções <b>90</b></span></label></fieldset>
+        <div class="seek"><input type="search" id="seek" placeholder="Buscar por nome" aria-label="Buscar por nome" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="24"></div>
+      </div>
+      <div class="hall"><div class="leaves" id="leaves"></div><p class="nobody" id="nobody" hidden>Ninguém com esse nome. Tente outro.</p></div>
+      <div class="pager" id="pager"><button class="flip" type="button" aria-label="Página anterior"><i></i></button><input type="range" id="leaf" min="1" max="10" step="1" value="1" aria-label="Página"><span id="folio" aria-hidden="true">1 / 10</span><button class="flip on" type="button" aria-label="Próxima página"><i></i></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="together" id="together">
+  <div class="wrap">
+    <div class="t-copy"><h2 class="px"><span class="sh" aria-hidden="true">Em dupla</span><span class="fg">Em dupla</span></h2><p>Dois celulares, duas telas, uma aventura. Crie uma sala, seu amigo a encontra e vocês saem correndo juntos. Não precisa de internet: basta a mesma rede <span class="nb">Wi-Fi</span> ou o ponto de acesso de um dos celulares.</p><p>Poderes, moedas e vidas são dos dois. Só tem um celular? Joguem em turnos: quem perde uma vida passa a vez.</p></div>
+    <div class="phones" role="img" aria-label="Dois celulares mostram a mesma fase: um segue Den, o outro segue Nadin"><div class="phone a"><canvas id="phoneA"></canvas></div><div class="phone b"><canvas id="phoneB"></canvas></div></div>
+  </div>
+</section>
+
+<section class="comfort" id="comfort">
+  <div class="wrap">
+    <div class="c-head"><h2 class="px"><span class="sh" aria-hidden="true">Feito para o celular</span><span class="fg">Feito para o celular</span></h2><p>Botões do seu jeito: joystick ou setas, em qualquer lugar e de qualquer tamanho. Experimente aqui mesmo.</p></div>
+    <div class="hands">
+      <div class="phone" id="mine" data-stick="Joystick" data-jump="Pulo" data-run="Correr" data-pause="Pausar"><canvas id="phoneC" role="img" aria-label="Um celular com uma fase do jogo. Os botões podem ser apertados e arrastados."></canvas></div>
+      <p class="carry">Aperte o pulo ou arraste qualquer botão para outro lugar. <button class="link" type="button" id="tidy">Restaurar</button></p>
+      <div class="knobs">
+        <fieldset class="seg"><legend>Controle</legend><label><input type="radio" name="ctype" value="stick" checked><span>Joystick</span></label><label><input type="radio" name="ctype" value="arrows"><span>Setas</span></label></fieldset>
+        <label class="size"><span>Tamanho dos botões,</span> <span id="bigNow">130</span> %<input id="big" type="range" min="80" max="200" step="5" value="130"></label>
+        <fieldset class="seg"><legend>Velocidade do jogo, %</legend><label><input type="radio" name="speed" value="100" checked><span>100</span></label><label><input type="radio" name="speed" value="85"><span>85</span></label><label><input type="radio" name="speed" value="70"><span>70</span></label></fieldset>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Música própria em cada fase</dt><dd>Chiptune e os sons de cada mundo: pássaros, ondas, vento, gotas nas cavernas. Ligue o som e esta página toca esses temas no sintetizador do próprio jogo. <button class="link tune" type="button" data-on="Ligar a música" data-off="Desligar a música">Ligar a música</button></dd></div>
+      <div><dt>Muito para encontrar</dt><dd class="finds"><span><i class="f1"></i>315 estrelas</span><span><i class="f2"></i>90 passagens secretas</span><span><i class="f3"></i>600 medalhas</span></dd></div>
+      <div><dt>Você escolhe a dificuldade</dt><dd>Três velocidades e três, cinco ou nove vidas. Controle e teclado também funcionam.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">Perguntas</span><span class="fg">Perguntas</span></h2>
+    <div class="qa"><details class="q-soon"><summary>Quando o jogo sai?</summary><p>O lançamento no Google Play está sendo preparado. Assim que o jogo estiver lá, o botão «Instalar» vai aparecer nesta página.</p></details><details><summary>Quanto custa?</summary><p>Nada. Todas as 105 fases podem ser jogadas de graça. Na loja do jogo há compras opcionais: coleções de heróis e pacotes de diamantes.</p></details><details><summary>Tem anúncios?</summary><p>Só se você quiser: assista a um vídeo curto para liberar um visual de graça. Os anúncios nunca aparecem sozinhos.</p></details><details><summary>Precisa de internet?</summary><p>Não, nem para as fases nem para jogar em dupla. Ela só é necessária para os vídeos, as compras e os códigos promocionais.</p></details><details><summary>Em quais aparelhos funciona?</summary><p>Em celulares e tablets com Android 7.0 ou mais recente.</p></details><details><summary>Em quais idiomas?</summary><p>Em português, espanhol, inglês, russo e ucraniano.</p></details><details><summary>Posso levar o meu progresso para outro celular?</summary><p>Sim. Copie o código de progresso nas configurações e cole no celular novo. O Google Play devolve as coleções compradas.</p></details><details><summary>Quais dados o jogo coleta?</summary><p>Nenhum: ele não tem contas nem análise de uso. Os vídeos são exibidos pelo Google AdMob, e a <a href="privacy.html#pt">política de privacidade</a> explica o que é enviado quando você assiste.</p></details><details><summary>Encontrou um erro ou tem uma ideia?</summary><p>Escreva para <a href="mailto:splavskijdanil247@gmail.com">splavskijdanil247@gmail.com</a>.</p></details></div>
+  </div>
+</section>
+
+<section class="dawn" id="dawn">
+  <canvas id="hill" class="px-canvas" role="img" aria-label="Noite na colina do primeiro farol: ele está aceso, Den e Nadin estão ao lado e nas montanhas esperam catorze faróis apagados"></canvas>
+  <div class="wrap">
+    <h2 class="px taller"><span class="sh" aria-hidden="true">O primeiro farol já está aceso</span><span class="fg">O primeiro farol já está aceso</span></h2>
+    <p>Faltam catorze.</p>
+    <div class="acts">
+      <p class="soon">Em breve no Google Play</p>
+      <a class="btn gold store" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Pré-registro no Google Play</span><span class="s-out">Instalar pelo Google Play</span></a>
+      <button class="btn gold run-now" type="button">Jogar</button>
+      <a class="btn plain" href="#game">Voltar ao início</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="studio">THALYX STUDIOS</p>
+    <p><a href="privacy.html#pt">Política de Privacidade</a> <a href="mailto:splavskijdanil247@gmail.com">splavskijdanil247@gmail.com</a></p>
+    <p class="langs"><a href="index.html" hreflang="en" lang="en" data-lang="en">English</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="uk.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="es.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt" aria-current="page">Português</a></p>
+    <p class="marks">Google Play e Android são marcas da Google LLC.</p>
+  </div>
+</footer>
+<button class="voice ear" type="button" data-on="Ligar o som" data-off="Desligar o som" aria-label="Ligar o som"><i></i></button>
+<a class="btn gold store float" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Pré-registro no Google Play</span><span class="s-out">Instalar pelo Google Play</span></a>
+<script type="application/json" id="words">{"best":"Recorde: *","chase":"A * do recorde","chase_duel":"A * do seu amigo","record":"Novo recorde!","duel":"Seu amigo fez * pontos. Você passa dele?","duel_won":"Você passou o seu amigo!","duel_lost":"Faltaram * pontos para alcançar o seu amigo","jump_touch":"Toque para pular. Segure para pular mais alto.","jump_mouse":"Clique ou aperte Espaço para pular. Segure e o pulo fica mais alto.","flash_touch":"Toque de novo no ar: a centelha dá um clarão.","flash_mouse":"Aperte de novo no ar: a centelha dá um clarão.","fuel":"A centelha está se apagando. Junte moedas, elas a alimentam.","foe":"Uma seta sobre o chefe? Pule em cima dele!","shade":"Um clarão apaga as sombras. Um pulo de cima também.","world":"Mundo *","lap":"Volta *","lit":"Farol aceso!","berry":"Escudo","gem":"Fogo","orb":"Estrela","life":"A centelha reacendeu","spark":"Centelha","points":"Pontos","pause":"Pausa","resume":"Continuar","restart":"Começar de novo","leave":"Sair do jogo","over":"A centelha se apagou","won":"Amanheceu!","won_p":"O Rei das Sombras caiu, e os quinze faróis estão acesos.","on":"Continuar correndo","near":"O farol estava a apenas * m","near_boss":"Restava ao chefe","lights":"Faróis","coins":"Moedas","bosses":"Chefes","again":"De novo","relight":"Acender de novo","bank":"* guardadas","share":"Desafiar um amigo","copied":"Link copiado","share_text":"Fiz * pontos em THALYX-2D. Você passa de mim?","heroes":"Quem vai levar a centelha?","medal":"Nova medalha","medals":"Medalhas","full":"O jogo completo tem 105 fases, 340 heróis e uma aventura para dois.","list":[["Primeira luz","Acenda um farol."],["Clarão","Apague uma sombra com um clarão."],["Saltador","Pule em três inimigos seguidos sem tocar no chão."],["Sem um arranhão","Passe por três mundos sem levar um golpe."],["Vencedor","Vença um chefe."],["A todo vapor","Leve o multiplicador a ×5."],["Por um triz","Acenda um farol com a centelha quase apagada."],["Cofrinho","Junte 300 moedas em uma partida."],["Sete luzes","Acenda sete faróis em uma partida."],["Domador de dragões","Vença o Dragão Infernal."],["Estrela na mão","Pegue uma estrela."],["Amanhecer","Acenda os quinze faróis."]]}</script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

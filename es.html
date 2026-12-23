@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" data-game="soon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THALYX-2D: plataformas en pixel art para Android</title>
+<meta name="description" content="El Rey de las Sombras apagó quince faros. Corre con la chispa en esta misma página; el juego completo tiene 105 niveles, 15 jefes y 340 héroes. Gratis.">
+<meta name="theme-color" content="#070618">
+<link rel="canonical" href="https://thalyx-studios.github.io/es.html">
+<link rel="alternate" hreflang="en" href="https://thalyx-studios.github.io/">
+<link rel="alternate" hreflang="ru" href="https://thalyx-studios.github.io/ru.html">
+<link rel="alternate" hreflang="uk" href="https://thalyx-studios.github.io/uk.html">
+<link rel="alternate" hreflang="es" href="https://thalyx-studios.github.io/es.html">
+<link rel="alternate" hreflang="pt" href="https://thalyx-studios.github.io/pt.html">
+<link rel="alternate" hreflang="x-default" href="https://thalyx-studios.github.io/">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THALYX-2D">
+<meta property="og:title" content="THALYX-2D: plataformas en pixel art para Android">
+<meta property="og:description" content="El Rey de las Sombras apagó quince faros. Corre con la chispa en esta misma página; el juego completo tiene 105 niveles, 15 jefes y 340 héroes. Gratis.">
+<meta property="og:url" content="https://thalyx-studios.github.io/es.html">
+<meta property="og:image" content="https://thalyx-studios.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="thalyx.woff2" as="font" type="font/woff2" crossorigin>
+<script>function fine(){document.documentElement.style.setProperty("--dpr",window.devicePixelRatio||1)}fine()</script>
+<link rel="stylesheet" href="site.css">
+<noscript><style>.bosses .scene,.bosses .tiles button{background-image:url(bosses.webp)}.deck,.hint,.tools,.hands,.tune,.menu,.run-now{display:none}</style></noscript>
+<script src="release.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"THALYX-2D","url":"https://thalyx-studios.github.io/es.html","description":"El Rey de las Sombras apagó quince faros. Corre con la chispa en esta misma página; el juego completo tiene 105 niveles, 15 jefes y 340 héroes. Gratis.","image":"https://thalyx-studios.github.io/share.jpg","genre":["Platformer","Arcade"],"gamePlatform":"Android","operatingSystem":"Android 7.0+","applicationCategory":"GameApplication","playMode":["SinglePlayer","CoOp"],"inLanguage":["en","ru","uk","es","pt"],"author":{"@type":"Organization","name":"THALYX STUDIOS","url":"https://thalyx-studios.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#trailer">Ir al contenido</a>
+<main>
+<div class="first" id="game">
+  <canvas id="world" class="px-canvas" tabindex="0" role="img" aria-label="Un nivel real del juego, de noche. El héroe corre solo hacia el faro con la chispa. Un toque o la barra espaciadora empieza la partida."></canvas>
+  <header class="top">
+    <nav class="parts" aria-label="Secciones"><a href="#trailer">Tráiler</a><a href="#road">Mundos</a><a href="#bosses">Jefes</a><a href="#heroes">Héroes</a><a href="#together">A dos</a><a href="#questions">Preguntas</a></nav>
+    <div class="tools">
+      <button class="voice" type="button" data-on="Activar el sonido" data-off="Quitar el sonido" aria-label="Activar el sonido"><i></i></button>
+      <button class="hold" type="button" data-pause="Pausa" data-go="Continuar" aria-label="Pausa"><i></i></button>
+    </div>
+    <nav class="langs" aria-label="Idioma de la página"><a href="index.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru">RU</a><a href="uk.html" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="es.html" hreflang="es" lang="es" data-lang="es" aria-current="page">ES</a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">PT</a></nav>
+  </header>
+  <div class="title">
+    <h1 class="logo px"><span class="sh" aria-hidden="true">THALYX-2D</span><span class="fg">THALYX-2D</span></h1>
+    <p class="lead">El Rey de las Sombras apagó quince faros. Vuelve a encenderlos.</p>
+    <p class="what">Un juego de plataformas en pixel art para Android. Gratis y sin conexión.</p>
+    <p class="hint" role="status"></p>
+    <div class="acts">
+      <button class="btn gold run-now" type="button">Jugar</button>
+      <a class="btn plain trailer" href="#trailer" data-play>Ver el tráiler</a>
+      <p class="soon">Muy pronto en Google Play</p>
+      <a class="btn cream store" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Preinscríbete en Google Play</span><span class="s-out">Instalar desde Google Play</span></a>
+    </div>
+  </div>
+  <div class="deck">
+    <ol class="lamps" aria-label="Quince faros: elige un mundo"><li><button type="button" aria-label="1. Valle de Primavera"></button></li><li><button type="button" aria-label="2. Costa de Verano"></button></li><li><button type="button" aria-label="3. Bosque de Otoño"></button></li><li><button type="button" aria-label="4. Cumbres de Invierno"></button></li><li><button type="button" aria-label="5. Aguas Termales"></button></li><li><button type="button" aria-label="6. Cuevas y Laboratorios"></button></li><li><button type="button" aria-label="7. Noche de Halloween"></button></li><li><button type="button" aria-label="8. Selva Esmeralda"></button></li><li><button type="button" aria-label="9. Reino de Dulces"></button></li><li><button type="button" aria-label="10. Abismo de Coral"></button></li><li><button type="button" aria-label="11. Mares Piratas"></button></li><li><button type="button" aria-label="12. Ciudad Mecánica"></button></li><li><button type="button" aria-label="13. Islas del Cielo"></button></li><li><button type="button" aria-label="14. Base Lunar"></button></li><li><button type="button" aria-label="15. Reino de Sombras"></button></li></ol>
+    <div class="now">
+      <p class="now-name" style="--long:21" aria-live="polite">Valle de Primavera</p>
+      <p class="purse" title="Monedas"><i class="coin" aria-hidden="true"></i><span class="sr">Monedas: </span><output id="coins">0</output></p>
+      <p class="now-rule" data-all="¡Los quince faros brillan! En el juego hacen falta 105 niveles para lograrlo.">Los sombreros de las setas te lanzan hacia arriba y se puede correr por el arcoíris.</p>
+    </div>
+  </div>
+</div>
+
+<section class="film" id="trailer">
+  <div class="wrap">
+    <h2 class="px taller"><span class="sh" aria-hidden="true">Tráiler</span><span class="fg">Tráiler</span></h2>
+    <p>Cincuenta segundos grabados dentro del juego.</p>
+    <div class="screen"><video src="trailer_en.mp4" data-poster="poster.jpg" preload="none" playsinline width="1920" height="1080"></video><button class="play" type="button" aria-label="Reproducir el tráiler"><i></i></button></div>
+  </div>
+</section>
+
+<section class="road" id="road">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">El camino de luces</span><span class="fg">El camino de luces</span></h2>
+    <div class="copy"><p>Quince faros brillaban sobre Thalyx, uno en cada mundo, y sus luces formaban un solo camino. Entonces se abrió un ojo violeta sobre el último y las luces se apagaron una tras otra. Den y Nadin, guardianes del primer faro, salvaron su chispa a tiempo. Ahora la llevan de mundo en mundo.</p><p>Cada mundo tiene seis niveles y uno de jefe. En cada nivel hay dos caminos: el de abajo es más fácil y el de arriba, más rico.</p></div>
+  </div>
+  <canvas id="map" class="px-canvas" role="img" aria-label="Mapa de los quince mundos y sus faros"></canvas>
+  <div class="stops-box">
+    <ol class="stops" tabindex="-1"><li class="on"><h3>Valle de Primavera</h3><p>Los sombreros de las setas te lanzan hacia arriba y se puede correr por el arcoíris.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Costa de Verano</h3><p>La arena se hunde y te atrapa, y los peces saltan del mar.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Bosque de Otoño</h3><p>Las copas de los árboles se deshacen bajo tus pies y el jabalí rompe muros.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Cumbres de Invierno</h3><p>El hielo resbala. La aurora boreal te sostiene como un puente.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Aguas Termales</h3><p>Los géiseres brotan por turnos. Súbete a tiempo y te elevarán.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Cuevas y Laboratorios</h3><p>Está oscuro. Dan luz las lámparas, los cristales y el propio héroe.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Noche de Halloween</h3><p>Algunas piedras solo existen mientras las miras.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Selva Esmeralda</h3><p>Los puentes colgantes se comban y los péndulos oscilan sobre el vacío.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Reino de Dulces</h3><p>El caramelo se pega a los pies y las cintas te llevan solas.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Abismo de Coral</h3><p>Las columnas de burbujas te suben.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Mares Piratas</h3><p>Cañones, columpios y un barril que atraviesa paredes.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Ciudad Mecánica</h3><p>Los bloques aparecen y desaparecen al ritmo de un reloj.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Islas del Cielo</h3><p>El viento empuja de lado y los arcoíris unen las islas.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Base Lunar</h3><p>Hay poca gravedad y cada salto llega mucho más alto.</p><a class="link" href="#game">Jugar en este mundo</a></li><li><h3>Reino de Sombras</h3><p>Necesitarás todo lo que te enseñaron los demás mundos.</p><a class="link" href="#game">Jugar en este mundo</a></li></ol>
+    <button class="step prev" type="button" aria-label="Mundo anterior"><i></i></button><button class="step next" type="button" aria-label="Mundo siguiente"><i></i></button>
+  </div>
+</section>
+
+<section class="bosses" id="bosses">
+  <div class="wrap">
+    <div class="b-head"><h2 class="px"><span class="sh" aria-hidden="true">15 jefes</span><span class="fg">15 jefes</span></h2><p>Cada uno tiene su escenario, su música y su punto débil. Elige un jefe y sabrás cómo vencerlo.</p></div>
+    <figure class="b-stage"><div class="scene" id="scene" style="background-position:100% 100%"><video id="fight" muted loop playsinline preload="none" width="864" height="528" aria-hidden="true" tabindex="-1"></video></div><figcaption aria-live="polite"><strong id="bname">Rey de las Sombras</strong> <span id="bhint">Enciende las tres lámparas de cristal.</span></figcaption></figure>
+    <div class="b-list"><ul class="tiles"><li><button type="button" aria-pressed="false" style="--x:0.272%;--y:6.383%;--cx:0;--cy:0;--fx:66;--fy:112"><span class="sr"><span class="n">Reina Abejorro</span>. <span class="h">Salta sobre su flor mientras bebe.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:42.799%;--y:6.383%;--cx:288;--cy:0;--fx:379;--fy:132"><span class="sr"><span class="n">Cangrejo Faro</span>. <span class="h">Refúgiate del oleaje en las rocas.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:92.935%;--y:5.585%;--cx:576;--cy:0;--fx:748;--fy:106"><span class="sr"><span class="n">Espantapájaros Segador</span>. <span class="h">Haz que la hoz corte su propio palo.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:4.348%;--y:29.787%;--cx:0;--cy:176;--fx:96;--fy:306"><span class="sr"><span class="n">Gigante de Nieve</span>. <span class="h">Haz que choque contra el muro.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:39.130%;--y:26.596%;--cx:288;--cy:176;--fx:348;--fy:264"><span class="sr"><span class="n">Kappa del Onsen</span>. <span class="h">Atráelo a un géiser.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:89.402%;--y:27.660%;--cx:576;--cy:176;--fx:722;--fy:272"><span class="sr"><span class="n">Robo-Gólem</span>. <span class="h">Atráelo bajo los electrobloques.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:5.978%;--y:49.202%;--cx:0;--cy:352;--fx:108;--fy:434"><span class="sr"><span class="n">Dragón Infernal</span>. <span class="h">Dale de comer una roca ya fría.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:53.261%;--y:53.191%;--cx:288;--cy:352;--fx:456;--fy:482"><span class="sr"><span class="n">Camaleón de Jade</span>. <span class="h">Golpea el bloque de oro para que caiga la fruta.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:94.565%;--y:52.394%;--cx:576;--cy:352;--fx:760;--fy:458"><span class="sr"><span class="n">Barón Bombón</span>. <span class="h">Rebota en un chicle hasta su cúpula.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:7.065%;--y:76.596%;--cx:0;--cy:528;--fx:116;--fy:660"><span class="sr"><span class="n">Kraken</span>. <span class="h">Atrae un tentáculo a una almeja abierta.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:60.870%;--y:76.596%;--cx:288;--cy:528;--fx:524;--fy:658"><span class="sr"><span class="n">Capitán Fantasma</span>. <span class="h">Pisa un barril y mételo en el cañón.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:89.130%;--y:75.532%;--cx:576;--cy:528;--fx:720;--fy:632"><span class="sr"><span class="n">Cuco Mecánico</span>. <span class="h">Sube con el minutero hasta el cuco.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:0.000%;--y:100.000%;--cx:0;--cy:704;--fx:50;--fy:828"><span class="sr"><span class="n">Ave del Trueno</span>. <span class="h">Avanza contra el viento y salta sobre su cabeza.</span></span></button></li><li><button type="button" aria-pressed="false" style="--x:56.250%;--y:98.670%;--cx:288;--cy:704;--fx:478;--fy:806"><span class="sr"><span class="n">Amo de los Ovnis</span>. <span class="h">Apaga los dos pilares a la vez.</span></span></button></li><li><button type="button" aria-pressed="true" style="--x:90.353%;--y:100.000%;--cx:576;--cy:704;--fx:729;--fy:836"><span class="sr"><span class="n">Rey de las Sombras</span>. <span class="h">Enciende las tres lámparas de cristal.</span></span></button></li></ul><p class="small">Las bolas de fuego son opcionales: a todos se les puede vencer sin ellas.</p></div>
+  </div>
+</section>
+
+<section class="heroes" id="heroes">
+  <div class="wrap two">
+    <h2 class="px taller"><span class="sh" aria-hidden="true">340 héroes</span><span class="fg">340 héroes</span></h2>
+    <div class="copy"><p>Un caballero, un robot, una bruja, un astronauta, un plátano. Doscientos cincuenta héroes se desbloquean con las monedas que recoges en los niveles. Otros noventa, los legendarios, se venden en colecciones, pero puedes terminar el juego sin ellos.</p><p>El proyectil se elige aparte, y cada uno tiene su animación y su estela.</p></div>
+  </div>
+  <div class="wrap menu" id="menu" role="group" aria-label="Elige tu héroe" data-first="Disponible desde el principio" data-coins="Se desbloquea con monedas" data-set="Colección «*»">
+    <div class="card">
+      <canvas id="chosen" class="px-canvas" aria-hidden="true"></canvas>
+      <p class="who" aria-live="polite"><strong id="hname">DEN</strong><span id="hkind">Disponible desde el principio</span><span id="hset"></span></p>
+      <div class="pick-acts"><button class="btn gold" type="button" id="use">Jugar con este héroe</button><button class="btn plain" type="button" id="dice">Héroe al azar</button></div>
+    </div>
+    <div class="cast">
+      <div class="sift">
+        <fieldset class="seg"><legend class="sr">Mostrar</legend><label><input type="radio" name="kind" value="all" checked><span>Todos <b>340</b></span></label><label><input type="radio" name="kind" value="coins"><span>Por monedas <b>250</b></span></label><label><input type="radio" name="kind" value="sets"><span>Colecciones <b>90</b></span></label></fieldset>
+        <div class="seek"><input type="search" id="seek" placeholder="Buscar por nombre" aria-label="Buscar por nombre" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="24"></div>
+      </div>
+      <div class="hall"><div class="leaves" id="leaves"></div><p class="nobody" id="nobody" hidden>No hay nadie con ese nombre. Prueba otro.</p></div>
+      <div class="pager" id="pager"><button class="flip" type="button" aria-label="Página anterior"><i></i></button><input type="range" id="leaf" min="1" max="10" step="1" value="1" aria-label="Página"><span id="folio" aria-hidden="true">1 / 10</span><button class="flip on" type="button" aria-label="Página siguiente"><i></i></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="together" id="together">
+  <div class="wrap">
+    <div class="t-copy"><h2 class="px"><span class="sh" aria-hidden="true">A dos</span><span class="fg">A dos</span></h2><p>Dos teléfonos, dos pantallas, una aventura. Crea una sala, tu amigo la encuentra y salís corriendo juntos. No hace falta internet: basta la misma red <span class="nb">Wi-Fi</span> o el punto de acceso de uno de los teléfonos.</p><p>Las mejoras, las monedas y las vidas son de los dos. ¿Solo hay un teléfono? Jugad por turnos: quien pierde una vida, pasa el turno.</p></div>
+    <div class="phones" role="img" aria-label="Dos teléfonos muestran el mismo nivel: uno sigue a Den y el otro a Nadin"><div class="phone a"><canvas id="phoneA"></canvas></div><div class="phone b"><canvas id="phoneB"></canvas></div></div>
+  </div>
+</section>
+
+<section class="comfort" id="comfort">
+  <div class="wrap">
+    <div class="c-head"><h2 class="px taller"><span class="sh" aria-hidden="true">Hecho para el móvil</span><span class="fg">Hecho para el móvil</span></h2><p>Botones a tu medida: joystick o flechas, en cualquier sitio y de cualquier tamaño. Pruébalo aquí mismo.</p></div>
+    <div class="hands">
+      <div class="phone" id="mine" data-stick="Joystick" data-jump="Salto" data-run="Correr" data-pause="Pausa"><canvas id="phoneC" role="img" aria-label="Un teléfono con un nivel del juego. Sus botones se pueden pulsar y arrastrar."></canvas></div>
+      <p class="carry">Pulsa el salto o arrastra cualquier botón a otro sitio. <button class="link" type="button" id="tidy">Restablecer</button></p>
+      <div class="knobs">
+        <fieldset class="seg"><legend>Control</legend><label><input type="radio" name="ctype" value="stick" checked><span>Joystick</span></label><label><input type="radio" name="ctype" value="arrows"><span>Flechas</span></label></fieldset>
+        <label class="size"><span>Tamaño de los botones,</span> <span id="bigNow">130</span> %<input id="big" type="range" min="80" max="200" step="5" value="130"></label>
+        <fieldset class="seg"><legend>Velocidad del juego, %</legend><label><input type="radio" name="speed" value="100" checked><span>100</span></label><label><input type="radio" name="speed" value="85"><span>85</span></label><label><input type="radio" name="speed" value="70"><span>70</span></label></fieldset>
+      </div>
+    </div>
+    <dl>
+      <div><dt>Música propia en cada nivel</dt><dd>Chiptune y los sonidos de cada mundo: pájaros, olas, viento, gotas en las cuevas. Activa el sonido y esta página los tocará con el sintetizador del propio juego. <button class="link tune" type="button" data-on="Activar la música" data-off="Quitar la música">Activar la música</button></dd></div>
+      <div><dt>Mucho por encontrar</dt><dd class="finds"><span><i class="f1"></i>315 estrellas</span><span><i class="f2"></i>90 pasadizos secretos</span><span><i class="f3"></i>600 medallas</span></dd></div>
+      <div><dt>Tú eliges la dificultad</dt><dd>Tres velocidades y tres, cinco o nueve vidas. También funciona con mando y teclado.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap two">
+    <h2 class="px"><span class="sh" aria-hidden="true">Preguntas</span><span class="fg">Preguntas</span></h2>
+    <div class="qa"><details class="q-soon"><summary>¿Cuándo sale el juego?</summary><p>Se está preparando su lanzamiento en Google Play. En cuanto esté allí, en esta página aparecerá el botón «Instalar».</p></details><details><summary>¿Cuánto cuesta?</summary><p>Nada. Los 105 niveles se pueden jugar gratis. En la tienda del juego hay compras opcionales: colecciones de héroes y paquetes de diamantes.</p></details><details><summary>¿Tiene anuncios?</summary><p>Solo si tú quieres: mira un vídeo corto para desbloquear un aspecto gratis. Los anuncios nunca se abren solos.</p></details><details><summary>¿Hace falta internet?</summary><p>No, ni para los niveles ni para jugar a dos. Solo se necesita para los vídeos, las compras y los códigos promocionales.</p></details><details><summary>¿En qué dispositivos funciona?</summary><p>En teléfonos y tabletas con Android 7.0 o posterior.</p></details><details><summary>¿En qué idiomas está?</summary><p>En español, portugués, inglés, ruso y ucraniano.</p></details><details><summary>¿Puedo pasar mi progreso a otro teléfono?</summary><p>Sí. Copia el código de progreso en los ajustes y pégalo en el teléfono nuevo. Google Play te devuelve las colecciones compradas.</p></details><details><summary>¿Qué datos recopila el juego?</summary><p>Ninguno: no tiene cuentas ni analíticas. Los vídeos los muestra Google AdMob, y la <a href="privacy.html#es">política de privacidad</a> explica qué se envía al verlos.</p></details><details><summary>¿Has encontrado un error o tienes una idea?</summary><p>Escribe a <a href="mailto:splavskijdanil247@gmail.com">splavskijdanil247@gmail.com</a>.</p></details></div>
+  </div>
+</section>
+
+<section class="dawn" id="dawn">
+  <canvas id="hill" class="px-canvas" role="img" aria-label="Noche en la colina del primer faro: está encendido, Den y Nadin están a su lado y en las montañas esperan catorce faros apagados"></canvas>
+  <div class="wrap">
+    <h2 class="px taller"><span class="sh" aria-hidden="true">El primer faro ya está encendido</span><span class="fg">El primer faro ya está encendido</span></h2>
+    <p>Faltan catorce.</p>
+    <div class="acts">
+      <p class="soon">Muy pronto en Google Play</p>
+      <a class="btn gold store" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Preinscríbete en Google Play</span><span class="s-out">Instalar desde Google Play</span></a>
+      <button class="btn gold run-now" type="button">Jugar</button>
+      <a class="btn plain" href="#game">Volver arriba</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="studio">THALYX STUDIOS</p>
+    <p><a href="privacy.html#es">Política de privacidad</a> <a href="mailto:splavskijdanil247@gmail.com">splavskijdanil247@gmail.com</a></p>
+    <p class="langs"><a href="index.html" hreflang="en" lang="en" data-lang="en">English</a><a href="ru.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="uk.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="es.html" hreflang="es" lang="es" data-lang="es" aria-current="page">Español</a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">Português</a></p>
+    <p class="marks">Google Play y Android son marcas de Google LLC.</p>
+  </div>
+</footer>
+<button class="voice ear" type="button" data-on="Activar el sonido" data-off="Quitar el sonido" aria-label="Activar el sonido"><i></i></button>
+<a class="btn gold store float" href="https://play.google.com/store/apps/details?id=com.thalyx2d.game"><span class="s-pre">Preinscríbete en Google Play</span><span class="s-out">Instalar desde Google Play</span></a>
+<script type="application/json" id="words">{"best":"Récord: *","chase":"A * del récord","chase_duel":"A * de tu amigo","record":"¡Nuevo récord!","duel":"Tu amigo hizo * puntos. ¿Lo superas?","duel_won":"¡Has superado a tu amigo!","duel_lost":"Te faltaron * puntos para alcanzar a tu amigo","jump_touch":"Toca para saltar. Mantén el dedo para saltar más alto.","jump_mouse":"Haz clic o pulsa Espacio para saltar. Mantén pulsado y saltarás más alto.","flash_touch":"Toca otra vez en el aire: la chispa destella.","flash_mouse":"Pulsa otra vez en el aire: la chispa destella.","fuel":"La chispa se consume. Recoge monedas, la alimentan.","foe":"¿Una flecha sobre el jefe? ¡Salta encima!","shade":"Un destello apaga las sombras. Un salto desde arriba, también.","world":"Mundo *","lap":"Vuelta *","lit":"¡Faro encendido!","berry":"Escudo","gem":"Fuego","orb":"Estrella","life":"La chispa se aviva","spark":"Chispa","points":"Puntos","pause":"Pausa","resume":"Continuar","restart":"Empezar de nuevo","leave":"Salir del juego","over":"La chispa se apagó","won":"¡Amanece!","won_p":"El Rey de las Sombras ha caído y los quince faros brillan.","on":"Seguir corriendo","near":"El faro estaba a solo * m","near_boss":"Al jefe le quedaba","lights":"Faros","coins":"Monedas","bosses":"Jefes","again":"Otra vez","relight":"Volver a encender","bank":"* ahorradas","share":"Retar a un amigo","copied":"Enlace copiado","share_text":"Hice * puntos en THALYX-2D. ¿Me superas?","heroes":"¿Quién llevará la chispa?","medal":"Nueva medalla","medals":"Medallas","full":"El juego completo tiene 105 niveles, 340 héroes y una aventura para dos.","list":[["Primera luz","Enciende un faro."],["Destello","Apaga una sombra con un destello."],["Saltarín","Salta sobre tres enemigos seguidos sin tocar el suelo."],["Ni un rasguño","Supera tres mundos sin recibir un golpe."],["Vencedor","Vence a un jefe."],["A toda marcha","Sube el multiplicador a ×5."],["Por los pelos","Enciende un faro con la chispa casi apagada."],["Hucha","Reúne 300 monedas en una partida."],["Siete luces","Enciende siete faros en una partida."],["Domadragones","Vence al Dragón Infernal."],["Estrella en mano","Atrapa una estrella."],["Amanecer","Enciende los quince faros."]]}</script>
+<script src="data.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
