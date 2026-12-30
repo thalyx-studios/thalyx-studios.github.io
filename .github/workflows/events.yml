@@ -1,0 +1,40 @@
+name: Events
+on:
+  schedule:
+    - cron: "17 3,9,15,21 * * *"
+  push:
+    branches: [main]
+    paths: [".github/workflows/events.yml", "events.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: events
+jobs:
+  codes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open the codes of today
+        env:
+          EVENTS: ${{ secrets.EVENTS }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$EVENTS" ]; then echo "::error::There is no secret EVENTS"; exit 1; fi
+          today=$(date -u +%F)
+          soon=$(date -u -d "$today +1 day" +%F)
+          rule='def open: if .days then ((.long // 7) * 86400) as $n | any(.days[]; . <= $soon and (. + "T00:00:00Z" | fromdate) + $n > ($today + "T00:00:00Z" | fromdate)) else .from <= $soon and .until >= $today end; {v: 1, events: [.events[] | {id, days, long, from, until, name, gems, heroes, random, shots, code: (if open then (.code // "") else "" end)} | with_entries(select(.value != null))]}'
+          if ! printf '%s' "$EVENTS" | jq --arg today "$today" --arg soon "$soon" "$rule" > events.json 2> /dev/null; then
+            echo "::error::EVENTS is not the whole text of site_events.txt"; exit 1
+          fi
+          if [ "$(jq '[.events[] | select(.code != "")] | length' events.json)" = 0 ] && ! printf '%s' "$EVENTS" | jq -e 'any(.events[]; (.code // "") != "")' > /dev/null; then
+            echo "::error::There are no codes in EVENTS. Take site_events.txt, not events.json"; exit 1
+          fi
+          file="repos/$GITHUB_REPOSITORY/contents/events.json"
+          sha=$(gh api "$file" --jq .sha)
+          if [ "$sha" = "$(git hash-object events.json)" ]; then echo "Nothing to change today"; exit 0; fi
+          base64 -w0 events.json > new.b64
+          gh api --method PUT "$file" -f message="Events: $today" -f sha="$sha" -F content=@new.b64 > /dev/null
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" > /dev/null
+          echo "Codes on the site now: $(jq '[.events[] | select(.code != "")] | length' events.json)"
